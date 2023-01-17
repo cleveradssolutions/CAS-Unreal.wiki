@@ -1,0 +1,23 @@
+## Download and install the plugin
+
+### Option 1
+Clone a repo inside "Project/Plugins/" using any git tool you want or like.
+
+You can also clone the repository to any other folder and then move it to `Project/Plugins/`.
+
+### Option 2
+Download a zip archive from git repo or releases page. Create a folder inside `Project/Plugins/` and place the plugin inside.
+
+Your plugin path should look like this `Project/Plugins/CleverAdsSolutions/CleverAdsSolutions.uplugin`
+
+## Compile the plugin
+If you downloaded/cloned a version without binary files, you should also perform next steps:
+1. Regenerate project files
+2. Open up code project using Visual Studio, Rider or other IDE.
+3. Compile the project. After compilation, you should be able to open up the project
+
+Open up an editor and make sure `CleverAdsSolutions` plugin is enabled in `Plugins` window.
+
+## Configure the plugin
+
+See configure instructions page.
