@@ -1,4 +1,4 @@
-After you install the plugin, you must configure SDK. Everything can be done through Unreal Editor.
+After you [install the plugin](https://github.com/cleveradssolutions/CAS-Unreal/wiki/Project-setup), you must configure SDK. Everything can be done through Unreal Editor.
 
 Open `Project Settings` and navigate `Clever Ads Solutions` in `Plugins` category.
 
