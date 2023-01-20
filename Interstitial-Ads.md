@@ -17,7 +17,7 @@ You can check if interstitial ad is ready by calling `CAS > Interstitial > IsRea
 UCAS::Get(this)->GetInterstitialInterface()->IsReady();
 ```
 
-## Manual load Interstitial ads.
+## Manual load Interstitial ads
 
 > ⭐ By default, the auto-load ads mode is used and a load method does not need to be called. Call manual load ad before each show if you use LoadingManagerMode.Manual only.
 
@@ -25,3 +25,28 @@ UCAS::Get(this)->GetInterstitialInterface()->IsReady();
 ```cpp
 UCAS::Get(this)->GetInterstitialInterface()->Load();
 ```
+
+## Interstitial ad events
+
+The plugin has several delegates that you can bind to your events or functions. Use those to perform some actions after ads callbacks.
+
+![2023-01-17-21-15-29_CASDemoWidget](https://user-images.githubusercontent.com/9094898/213807651-85dbd48f-21b9-4e50-a38b-31d1753d2513.png)
+```cpp
+UCAS::Get(this)->GetInterstitialInterface()->OnClicked.AddDynamic(this, &AMyActor::OnAdClicked); // Bind to UFUNCTION
+```
+
+### List of Interstitial ad events
+
+**OnShown** - Called when ad gets shown to a user.
+
+**OnLoaded** - Called when ad gets loaded and became ready to show. Use IsReady() to make additional check.
+
+**OnClosed** - Called when ad gets closed by a user.
+
+**OnClicked** - Called when user clicks on ad.
+
+**OnCompleted** - Called when ad completes to show.
+
+**OnShowError** - Called when system fails to show an ad. 
+
+**OnLoadError** - Called when system fails to load an ad. Returns `ErrorMessage` string with an error message of what happened wrong.
