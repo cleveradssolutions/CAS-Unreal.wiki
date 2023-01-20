@@ -25,4 +25,5 @@ Open up an editor and make sure `CleverAdsSolutions` plugin is enabled in `Plugi
 
 ## Configure the plugin
 
-See [configure instructions page](https://github.com/cleveradssolutions/CAS-Unreal/wiki/Configuring-SDK).
+[Configure SDK](https://github.com/cleveradssolutions/CAS-Unreal/wiki/Configuring-SDK).
+[Link the project](https://github.com/cleveradssolutions/CAS-Unreal/wiki/Link-the-project)
