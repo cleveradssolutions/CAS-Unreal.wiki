@@ -1,7 +1,7 @@
 ## Download and install the plugin
 
 ### Option 1
-Clone a repo inside "Project/Plugins/" using any git tool you want or like.
+Clone the repository inside `Project/Plugins/` using any git tool you want.
 
 You can also clone the repository to any other folder and then move it to `Project/Plugins/`.
 
