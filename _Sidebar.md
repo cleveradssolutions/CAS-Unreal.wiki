@@ -12,3 +12,6 @@
   * [Interstitial Ads](https://github.com/cleveradssolutions/CAS-Unreal/wiki/Interstitial-Ads)
   * [Rewarded Ads](https://github.com/cleveradssolutions/CAS-Unreal/wiki/Rewarded-Ads)
 * [Global settings](https://github.com/cleveradssolutions/CAS-Unreal/wiki/Global-settings)
+
+# Test Your Integration
+* [Verify Integration](https://github.com/cleveradssolutions/CAS-Unreal/wiki/Verify-Integration)
