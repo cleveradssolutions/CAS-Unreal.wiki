@@ -16,3 +16,12 @@ You can check if interstitial ad is ready by calling `CAS > Interstitial > IsRea
 ```cpp
 UCAS::Get(this)->GetInterstitialInterface()->IsReady();
 ```
+
+## Manual load Interstitial ads.
+
+> ⭐ By default, the auto-load ads mode is used and a load method does not need to be called. Call manual load ad before each show if you use LoadingManagerMode.Manual only.
+
+![2023-01-21-00-08-04_CASDemoWidget](https://user-images.githubusercontent.com/9094898/213796440-9741fe57-fb54-47fe-bbe7-7b782a29da87.png)
+```cpp
+UCAS::Get(this)->GetInterstitialInterface()->Load();
+```
