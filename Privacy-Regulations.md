@@ -2,8 +2,6 @@ When you use the CAS SDK, CleverAdsSolutions requires you to correctly set flags
 
 A detailed article on the use of user data can be found in the [Privacy Policy](https://cleveradssolutions.com/privacy-policy).
 
-> ⚠️ We recommend to set Privacy Settings before initializing CAS SDK.
-
 ## Prohibition on Personal Information from Children
 
 Publishers may designate all inventory within their applications as being child-directed or as COPPA-applicable though our UI. Publishers who have knowledge of specific individuals as being COPPA-applicable should make use of the API discussed below to inform CAS and all downstream consumers of this information.
