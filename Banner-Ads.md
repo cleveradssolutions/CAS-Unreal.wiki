@@ -42,3 +42,25 @@ By default, banner loads and updates new ads automatically. But you can load nex
 UCAS::Get(this)->GetBannerInterface()->LoadNextBanner();
 ```
 
+## Banner ad events
+
+The plugin has several delegates that you can bind to your events or functions. Use those to perform some actions after ads callbacks.
+
+![2023-01-21-01-41-21_CASDemoWidget](https://user-images.githubusercontent.com/9094898/213810479-62974f2e-622d-4f5a-a612-5085e5f15ff5.png)
+```cpp
+UCAS::Get(this)->GetBannerInterface()->OnClicked.AddDynamic(this, &AMyActor::OnAdClicked); // Bind to UFUNCTION
+```
+
+### List of Banner ad events
+
+**OnCreated** - Called when ad gets shown to a user.
+
+**OnLoaded** - Called when ad gets loaded and became ready to show. Use IsReady() to make additional check.
+
+**OnDestroyed** - Called when ad gets closed by a user.
+
+**OnClicked** - Called when user clicks on ad.
+
+**OnCompleted** - Called when ad completes to show.
+
+**OnShowError** - Called when system fails to show an ad. 
