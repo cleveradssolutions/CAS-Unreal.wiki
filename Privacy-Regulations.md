@@ -42,7 +42,7 @@ California law may require you to display a “Do Not Sell My Personal Informati
 
 ![2023-01-20-19-01-27_CASPrivacyWidget](https://user-images.githubusercontent.com/9094898/213743015-4f850351-b78d-4bdb-b2d5-ac8f6174cc10.png)
 ```cpp
-UCAS::Get(this)->GetBannerInterface()->SetCCPAStatus(ECASUserCCPAStatus::OptInSale);
+UCAS::Get(this)->GetGeneralInterface()->SetCCPAStatus(ECASUserCCPAStatus::OptInSale);
 ```
 
 You do not need to set this flag for users who are outside California. If you do set this flag for such users, this will not impact how ads are served to them.
