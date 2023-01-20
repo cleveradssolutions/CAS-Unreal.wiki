@@ -16,3 +16,12 @@ You can check if a rewarded ad is ready by calling `CAS > Rewarded > IsReady`.
 ```cpp
 UCAS::Get(this)->GetRewardedInterface()->IsReady();
 ```
+
+## Manual load Rewarded ads.
+
+> ⭐ By default, the auto-load ads mode is used and a load method does not need to be called. Call manual load ad before each show if you use LoadingManagerMode.Manual only.
+
+![2023-01-21-00-00-33_CASDemoWidget](https://user-images.githubusercontent.com/9094898/213796864-fa6a71fd-dda2-40fe-ba85-0feeb89ad5bc.png)
+```cpp
+UCAS::Get(this)->GetRewardedInterface()->Load();
+```
