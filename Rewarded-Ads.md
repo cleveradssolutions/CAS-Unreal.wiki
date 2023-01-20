@@ -25,3 +25,28 @@ UCAS::Get(this)->GetRewardedInterface()->IsReady();
 ```cpp
 UCAS::Get(this)->GetRewardedInterface()->Load();
 ```
+
+## Rewarded ad events
+
+The plugin has several delegates that you can bind to your events or functions. Use those to perform some actions after ads callbacks.
+
+![2023-01-21-01-18-25_CASDemoWidget](https://user-images.githubusercontent.com/9094898/213809151-fa77b60e-21a9-45dc-a602-924032b354df.png)
+```cpp
+UCAS::Get(this)->GetRewardedInterface()->OnClicked.AddDynamic(this, &AMyActor::OnAdClicked); // Bind to UFUNCTION
+```
+
+### List of Rewarded ad events
+
+**OnShown** - Called when ad gets shown to a user.
+
+**OnLoaded** - Called when ad gets loaded and became ready to show. Use IsReady() to make additional check.
+
+**OnClosed** - Called when ad gets closed by a user.
+
+**OnClicked** - Called when user clicks on ad.
+
+**OnCompleted** - Called when ad completes to show.
+
+**OnShowError** - Called when system fails to show an ad. 
+
+**OnLoadError** - Called when system fails to load an ad. Returns `ErrorMessage` string with an error message of what happened wrong.
