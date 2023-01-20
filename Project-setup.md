@@ -16,12 +16,16 @@ If you downloaded/cloned a version without binary files, you should also perform
 2. Open up code project using Visual Studio, Rider or other IDE.
 3. Compile the project. After compilation, you should be able to open up the project and use the plugin.
 
-If you plan to use a plugin from C++, you need to add the next line to your `Project.build.cs`.
-```cs
-PrivateDependencyModuleNames.Add("CleverAdsSolutions");
-```
+> ⚠️ If you plan to use a plugin from C++, you need to add the next line to your `Project.build.cs`.
+> ```cs
+> PrivateDependencyModuleNames.Add("CleverAdsSolutions");
+> ```
+
+## Enable plugin
 
 Open up an editor and make sure `CleverAdsSolutions` plugin is enabled in `Plugins` window.
+
+![2023-01-21-00-21-45_CASPluginProject_-_Unreal_Editor](https://user-images.githubusercontent.com/9094898/213798607-d4df88e9-f782-45cf-abf9-523be38f142c.png)
 
 ## Configure the plugin
 
