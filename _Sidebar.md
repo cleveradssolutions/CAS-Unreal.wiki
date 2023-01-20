@@ -3,6 +3,8 @@
 * [Project Setup](https://github.com/cleveradssolutions/CAS-Unreal/wiki/Project-setup)
 * [Configuring SDK](https://github.com/cleveradssolutions/CAS-Unreal/wiki/Configuring-SDK)
 * [Link the project](https://github.com/cleveradssolutions/CAS-Unreal/wiki/Link-the-project)
+* Additional mediation steps
+  * [Google AdMob](https://github.com/cleveradssolutions/CAS-Unreal/wiki/Additional-Google-AdMob-steps)
 
 # Implementation
 * [Privacy Regulations](https://github.com/cleveradssolutions/CAS-Unreal/wiki/Privacy-Regulations)\
