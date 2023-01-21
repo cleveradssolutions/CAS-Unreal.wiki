@@ -18,3 +18,4 @@
 
 # Test Your Integration
 * [Verify Integration](https://github.com/cleveradssolutions/CAS-Unreal/wiki/Verify-Integration)
+* [Enabling test ads](https://github.com/cleveradssolutions/CAS-Unreal/wiki/Enabling-test-ads)
