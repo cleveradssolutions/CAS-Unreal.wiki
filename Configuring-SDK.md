@@ -54,10 +54,10 @@ Network | Banner | Interstitial | Rewarded | Optimal | Families | Notes
 [AppLovin](https://www.applovin.com/) | ☑️ | ☑️ | ☑️ | ☑️ | ☑️ | [Notes](https://github.com/AppLovin/AppLovin-MAX-SDK-Android/releases)
 [InMobi](https://www.inmobi.com/) | ☑️ | ☑️ | ☑️ | ☑️ | ☑️ | [Notes](https://github.com/InMobi/sdk-sample-code-android/blob/master/sdk/ChangeLog.md)
 [Meta AN](https://www.facebook.com/business/marketing/audience-network) | ☑️ | ☑️ | ☑️ | ☑️ | ➖ | [Notes](https://developers.facebook.com/docs/audience-network/changelog-android)
-[MyTarget](https://target.my.com/) | ☑️ | ☑️ | ☑️ | ☑️ | ➖ | [Notes](https://target.my.com/help/partners/androidhistory/en)
-[Mintegral](https://www.mintegral.com/) | ☑️ | ☑️ | ☑️ | ☑️ | ➖ | [Notes](http://cdn-adn.rayjump.com/cdn-adn/v2/markdown_v2/index.html?file=sdk-m_sdk-android&lang=en)
-[Pangle](https://www.pangleglobal.com/) | ☑️ | ☑️ | ☑️ | ☑️ | ➖ | ➖
-[Tapjoy](https://www.tapjoy.com/) | ➖ | ☑️ | ☑️ | ☑️ | ➖ | [Notes](https://dev.tapjoy.com/en/android-sdk/Changelog/)
+[MyTarget](https://target.my.com/) | ☑️ | ☑️ | ☑️ | ☑️ | iOS Only | [Notes](https://target.my.com/help/partners/androidhistory/en)
+[Mintegral](https://www.mintegral.com/) | ☑️ | ☑️ | ☑️ | ☑️ | iOS Only | [Notes](http://cdn-adn.rayjump.com/cdn-adn/v2/markdown_v2/index.html?file=sdk-m_sdk-android&lang=en)
+[Pangle](https://www.pangleglobal.com/) | ☑️ | ☑️ | ☑️ | ☑️ | iOS Only | ➖
+[Tapjoy](https://www.tapjoy.com/) | ➖ | ☑️ | ☑️ | ☑️ | iOS Only | [Notes](https://dev.tapjoy.com/en/android-sdk/Changelog/)
 [Yandex Ads](https://yandex.com/dev/mobile-ads) | ☑️ | ☑️ | ☑️ | ➖ | ➖ | [Notes](https://github.com/yandexmobile/yandex-ads-sdk-android/blob/master/SDK/mobileads/CHANGELOG.md)
 [Chartboost](https://www.chartboost.com/) | ☑️ | ☑️ | ☑️ | ➖ | ➖ | [Notes](https://answers.chartboost.com/en-us/child_article/android-amazon)
 [DigitalTurbine](https://www.digitalturbine.com/) | ☑️ | ☑️ | ☑️ | ➖ | ➖ | [Notes](https://developer.digitalturbine.com/hc/en-us/articles/360010834177-Marketplace-Android-Changelog)
