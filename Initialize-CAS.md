@@ -6,6 +6,12 @@ Before you could show ads to a user, you must Initialize Clever Ads Solution plu
 ```cpp
 UCAS::Get(this)->Init();
 ```
+You can also check whenever CAS was initialized. Use `IsInitialized` if you are unsure before using ad interfaces or want to do additional checks.
+
+![2023-01-23-15-13-18_CASDemoWidget](https://user-images.githubusercontent.com/9094898/214026478-455fe237-e957-4681-8296-33f44bcbc9f5.png)
+```cpp
+UCAS::Get(this)->IsInitialized();
+```
 
 ## Retrieve the Version Number
 
