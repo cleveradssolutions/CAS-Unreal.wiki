@@ -10,6 +10,7 @@
 # Implementation
 * [Privacy Regulations](https://github.com/cleveradssolutions/CAS-Unreal/wiki/Privacy-Regulations)\
   COPPA | GDPR | CCPA
+* [Initialize CAS](https://github.com/cleveradssolutions/CAS-Unreal/wiki/Initialize-CAS)
 * Ad Units
   * [Banner Ads](https://github.com/cleveradssolutions/CAS-Unreal/wiki/Banner-Ads)
   * [Interstitial Ads](https://github.com/cleveradssolutions/CAS-Unreal/wiki/Interstitial-Ads)
