@@ -13,6 +13,13 @@ You can also check whenever CAS was initialized. Use `IsInitialized` if you are 
 UCAS::Get(this)->IsInitialized();
 ```
 
+You can also bind an event to CAS Initialize callback.
+
+![2023-02-05-15-50-59_CASDemoWidget](https://user-images.githubusercontent.com/9094898/216818298-68b6f89a-904d-4b0b-97d4-bc620172f2fc.png)
+```cpp
+UCAS::Get(this)->OnInitialized().AddDynamic(this, &AMyActor::OnCASInitialized); // Bind to UFUNCTION
+```
+
 ## Retrieve the Version Number
 
 To programmatically retrieve the SDK version number at runtime, the plugin provides the following method:
