@@ -64,3 +64,19 @@ UCAS::Get(this)->GetBannerInterface()->OnClicked.AddDynamic(this, &AMyActor::OnA
 **OnCompleted** - Called when ad completes to show.
 
 **OnShowError** - Called when system fails to show an ad. 
+
+## Banner refresh rate
+
+An ad unit’s automatic refresh rate determines how often a new ad request is generated for that ad unit.
+We recommended using refresh rate 30 seconds. However, you can choose any value you want longer than 10 seconds.
+
+To set Banner refresh rate you have two options. One is set **Banner Default Refresh Interval** in `Project Settings > Clever Ads Solutions` under `Ad Settings` category.
+
+![2023-02-05-14-45-42_Project_Settings](https://user-images.githubusercontent.com/9094898/216814537-79ef4161-65fc-4148-afd1-f2c4a42ed63c.png)
+
+Second way to set banner refresh rate by calling 'CAS > Banner > Set Refresh Interval' function.
+
+![2023-02-05-14-47-37_CASDemoWidget](https://user-images.githubusercontent.com/9094898/216814624-bbd0ab75-87ce-446e-92c8-77e16a24a23a.png)
+```cpp
+UCAS::Get(this)->GetBannerInterface()->SetRefreshInterval(35);
+```
