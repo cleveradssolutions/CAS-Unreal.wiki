@@ -19,6 +19,17 @@ CAS App ID for IOS. In most cases, a CAS ID is the same as your application stor
 
 You can find an app's store ID in the URL of your app’s Apple App Store listing. For example, the URL of an app page is `apps.apple.com/us/app/id123456789`. The app's store ID is `123456789`.
 
+## Ads processing
+CAS have functionality to limit the processing of specific AdType.
+This can be useful when you need to improve application performance by turning off unused formats.
+Or if you have determined that the user will no longer need to be shown ads, for example after purchase.
+
+List the AdTypes that will be used in your application can be found in 'Project Settings > Clever Ads Solutions' under 'AdTypes' category:
+
+![2023-02-05-14-40-21_Project_Settings](https://user-images.githubusercontent.com/9094898/216814321-76f7dbaf-9a26-4fc4-ab99-d61ec112bcc6.png)
+
+🌟 Your choice helps us to configure mediation in the most effective way for you, depending on the chosen ad formats.
+
 ## Ads Solution
 Clever Ads Solutions provide ready-made solutions for you to choose from. Such solutions do not require you to select each network adapter separately in dependencies.
 
@@ -58,7 +69,7 @@ Network | Banner | Interstitial | Rewarded | Optimal | Families | Notes
 [Mintegral](https://www.mintegral.com/) | ☑️ | ☑️ | ☑️ | ☑️ | iOS Only | [Notes](http://cdn-adn.rayjump.com/cdn-adn/v2/markdown_v2/index.html?file=sdk-m_sdk-android&lang=en)
 [Pangle](https://www.pangleglobal.com/) | ☑️ | ☑️ | ☑️ | ☑️ | iOS Only | ➖
 [Tapjoy](https://www.tapjoy.com/) | ➖ | ☑️ | ☑️ | ☑️ | iOS Only | [Notes](https://dev.tapjoy.com/en/android-sdk/Changelog/)
-[Yandex Ads](https://yandex.com/dev/mobile-ads) | ☑️ | ☑️ | ☑️ | ➖ | ➖ | [Notes](https://github.com/yandexmobile/yandex-ads-sdk-android/blob/master/SDK/mobileads/CHANGELOG.md)
+[Yandex Ads](https://yandex.com/dev/mobile-ads) | ☑️ | ☑️ | ☑️ | ☑️ | ➖ | [Notes](https://github.com/yandexmobile/yandex-ads-sdk-android/blob/master/SDK/mobileads/CHANGELOG.md)
 [Chartboost](https://www.chartboost.com/) | ☑️ | ☑️ | ☑️ | ➖ | ➖ | [Notes](https://answers.chartboost.com/en-us/child_article/android-amazon)
 [DigitalTurbine](https://www.digitalturbine.com/) | ☑️ | ☑️ | ☑️ | ➖ | ➖ | [Notes](https://developer.digitalturbine.com/hc/en-us/articles/360010834177-Marketplace-Android-Changelog)
 
