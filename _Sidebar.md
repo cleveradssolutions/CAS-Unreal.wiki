@@ -15,6 +15,7 @@
   * [Banner Ads](https://github.com/cleveradssolutions/CAS-Unreal/wiki/Banner-Ads)
   * [Interstitial Ads](https://github.com/cleveradssolutions/CAS-Unreal/wiki/Interstitial-Ads)
   * [Rewarded Ads](https://github.com/cleveradssolutions/CAS-Unreal/wiki/Rewarded-Ads)
+  * [App Return Ads](https://github.com/cleveradssolutions/CAS-Unreal/wiki/App-Return-Ads)
 * [Global settings](https://github.com/cleveradssolutions/CAS-Unreal/wiki/Global-settings)
 
 # Test Your Integration
