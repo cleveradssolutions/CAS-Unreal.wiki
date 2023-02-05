@@ -20,7 +20,7 @@ CAS uses a mediation configuration caching system to handle unexpected situation
 3. Move your config file into the `Project/Config/`. 
 4. Go to `Project Settings > Clever Ads Solutions` and set a relative path to downloaded config files.
 
-![2023-01-20-23-49-24_CASPluginProject_-_Unreal_Editor](https://user-images.githubusercontent.com/9094898/213792877-81874796-872d-43b1-ad2a-11834c8f34a0.png)
+![2023-02-05-14-43-17_Project_Settings](https://user-images.githubusercontent.com/9094898/216814460-9492f367-6f39-487b-8a13-6a02bd594128.png)
 
 > ⚠️ Make sure gray `File ID` fields shows correct `[settings_id]`, which is a part of config file name. Otherwise the plugin won't initialize properly.
 
