@@ -50,3 +50,29 @@ UCAS::Get(this)->GetInterstitialInterface()->OnClicked.AddDynamic(this, &AMyActo
 **OnShowError** - Called when system fails to show an ad. 
 
 **OnLoadError** - Called when system fails to load an ad. Returns `ErrorMessage` string with an error message of what happened wrong.
+
+## Minimum interval between impressions
+You can limit the posting of an interstitial ad to a period of time in seconds after the ad is closed, during which display attempts will fail. Unlimited by default 0 seconds.
+
+That the interval starts only after the Interstitial Ad closes AdCallback.onClosed(). During the interval after ad closed, display attempts will fire event AdCallback.onShowFailed().
+
+You can specify minimal interval before initialization in `Projects Settings > Clever Ads Solutions` under `Ad Settings` category.
+
+![2023-02-05-15-14-01_Project_Settings](https://user-images.githubusercontent.com/9094898/216815631-2bba7a3a-7fcd-48e5-9f47-823e078aa774.png)
+
+To set interval manually, you can call `CAS > Interstitial > SetMinimumInterval` function:
+
+![2023-02-05-15-11-50_CASDemoWidget](https://user-images.githubusercontent.com/9094898/216815506-96c3d7d8-880b-4b46-909b-9a058df77ca4.png)
+```cpp
+UCAS::Get(this)->GetInterstitialInterface()->SetMinimumInterval(30);
+```
+
+
+If you need to wait for a period of time after the start of the app or after showing a Rewarded Ad until the next Interstitial Ad impression, then call the following method:
+
+![2023-02-05-15-11-55_CASDemoWidget](https://user-images.githubusercontent.com/9094898/216815504-db4c0c7b-bb2b-4359-b458-241bc5bf02cf.png)
+```cpp
+UCAS::Get(this)->GetInterstitialInterface()->RestartInterval();
+```
+
+> ⭐ We recommend to define the interstitial ad impression interval once before mediation manager is initialized to be able to override the value remotely via the web interface.
