@@ -2,10 +2,16 @@ Before you could show ads to a user, you must Initialize Clever Ads Solution plu
 
 > ⚠️Do not use Ad interfaces before initializing the plugin. This may lead to errors or even an app crash!
 
-![2023-01-23-15-03-18_CASDemoWidget](https://user-images.githubusercontent.com/9094898/214024378-1bf92c6f-2920-4ac6-a194-c4a58a244d04.png)
+![CASInit](https://user-images.githubusercontent.com/9094898/216824613-2878bf43-8a3b-405c-a928-e21513eb8547.gif)
 ```cpp
+#include "CASSubsystem.h"
+
+// ...
+
 UCAS::Get(this)->Init();
 ```
+> ⚠️You can get CAS subsystem from any Actor or Component. But if you need to get CAS from an Object instance, this class should have GetWorld() function overriden.
+
 You can also check whenever CAS was initialized. Use `IsInitialized` if you are unsure before using ad interfaces or want to do additional checks.
 
 ![2023-01-23-15-13-18_CASDemoWidget](https://user-images.githubusercontent.com/9094898/214026478-455fe237-e957-4681-8296-33f44bcbc9f5.png)
