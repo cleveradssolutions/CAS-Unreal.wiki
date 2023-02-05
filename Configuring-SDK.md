@@ -4,7 +4,7 @@ Open `Project Settings` and navigate `Clever Ads Solutions` in `Plugins` categor
 
 You will see several configuration options there that you must set up properly.
 
-![image](https://user-images.githubusercontent.com/9094898/212948661-d520911e-ad38-42e3-8e1d-2aefffc2f213.png)
+![2023-02-05-14-42-11_Project_Settings](https://user-images.githubusercontent.com/9094898/216814393-dd92109d-9185-454e-b76b-87aa30c0d3b6.png)
 
 ## Manager Ids
 ### AndroidCASAppID
