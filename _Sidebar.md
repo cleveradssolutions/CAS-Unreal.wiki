@@ -19,6 +19,7 @@
   * [App Return Ads](https://github.com/cleveradssolutions/CAS-Unreal/wiki/App-Return-Ads)
 * [Impression Level Data](https://github.com/cleveradssolutions/CAS-Unreal/wiki/Impression-Level-Data)
 * [Global settings](https://github.com/cleveradssolutions/CAS-Unreal/wiki/Global-settings)
+* [Configuring Last Page Ad](https://github.com/cleveradssolutions/CAS-Unreal/wiki/Configuring-Last-Page-Ad)
 
 # Test Your Integration
 * [Verify Integration](https://github.com/cleveradssolutions/CAS-Unreal/wiki/Verify-Integration)
