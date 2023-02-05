@@ -10,7 +10,7 @@ Before you could show ads to a user, you must Initialize Clever Ads Solution plu
 
 UCAS::Get(this)->Init();
 ```
-> ⚠️You can get CAS subsystem from any Acto, Component or UserWidget. But if you need to get CAS from an Object instance, this class should have GetWorld() function overriden.
+> ⚠️You can get CAS subsystem from any Actor, Component or UserWidget. But if you need to get CAS from an Object instance, this class should have GetWorld() function overriden.
 
 You can also check whenever CAS was initialized. Use `IsInitialized` if you are unsure before using ad interfaces or want to do additional checks.
 
