@@ -37,7 +37,7 @@ UCAS::Get(this)->GetInterstitialInterface()->OnClicked.AddDynamic(this, &AMyActo
 
 ### List of Interstitial ad events
 
-**OnShown** - Called when ad gets shown to a user.
+**OnShown** - Called when ad gets shown to a user. Returns `ImpressionInfo` structure with all the info about current impression.
 
 **OnLoaded** - Called when ad gets loaded and became ready to show. Use IsReady() to make additional check.
 
@@ -47,7 +47,7 @@ UCAS::Get(this)->GetInterstitialInterface()->OnClicked.AddDynamic(this, &AMyActo
 
 **OnCompleted** - Called when ad completes to show.
 
-**OnShowError** - Called when system fails to show an ad. 
+**OnShowError** - Called when system fails to show an ad. Returns `ErrorMessage` string with an error message of what happened wrong.
 
 **OnLoadError** - Called when system fails to load an ad. Returns `ErrorMessage` string with an error message of what happened wrong.
 
