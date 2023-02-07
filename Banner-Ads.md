@@ -76,7 +76,7 @@ UCAS::Get(this)->GetBannerInterface()->OnClicked.AddDynamic(this, &AMyActor::OnA
 
 ### List of Banner ad events
 
-**OnCreated** - Called when ad gets shown to a user.
+**OnCreated** - Called when ad gets shown to a user. Returns `ImpressionInfo` structure with all the info about current impression.
 
 **OnLoaded** - Called when ad gets loaded and became ready to show. Use IsReady() to make additional check.
 
