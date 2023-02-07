@@ -4,10 +4,33 @@ Banner ads are rectangular image or text ads that occupy a spot on screen. They 
 
 In order to create banner call `CAS > Banner > CreateBanner` function.
 
-![2023-01-17-20-36-39_CASDemoWidget](https://user-images.githubusercontent.com/9094898/213009658-798d155d-5424-4a08-a6a6-076ac15fead7.png)
+![image](https://user-images.githubusercontent.com/9094898/217387851-561d3eb6-c197-4d9f-8e50-d77bb5dc43e0.png)
+
 ```cpp
-UCAS::Get(this)->GetBannerInterface()->CreateBanner();
+UCAS::Get(this)->GetBannerInterface()->CreateBanner(ECASBannerSize::Banner);
 ```
+## Ad Size
+
+You can select banner size when creating a banner.
+
+Size in dp (WxH) | Description | Availability | AdSize
+-- | -- | -- | --
+320x50 | Standard Banner | Phones and Tablets | Banner
+728x90 | IAB Leaderboard | Tablets | Leaderboard
+300x250 | IAB Medium Rectangle | Phones and Tablets | MediumRectangle
+Adaptive | Adaptive banner | Phones and Tablets | Adaptive
+320x50 or 728x90 | Smart Banner | Phones and Tablets | Smart
+
+> ❕Typically, Smart Banners on phones have a BANNER size. Or on tablets a LEADERBOARD size.
+
+### Adaptive Banners
+Adaptive banners are the next generation of responsive ads, maximizing performance by optimizing ad size for each device.
+To pick the best ad size, adaptive banners use fixed aspect ratios instead of fixed heights. This results in banner ads that occupy a more consistent portion of the screen across devices and provide opportunities for improved performance.
+
+* The height of adaptive banners cannot be less than 50 dp and more than 250 dp.
+* The width of adaptive banners cannot be less than 300 dp.
+* The adaptive banners use fixed aspect ratios instead of fixed heights.
+
 ## Destroy banner
 
 To destroy banner call `CAS > Banner > DestroyBanner` function.
@@ -63,7 +86,7 @@ UCAS::Get(this)->GetBannerInterface()->OnClicked.AddDynamic(this, &AMyActor::OnA
 
 **OnCompleted** - Called when ad completes to show.
 
-**OnShowError** - Called when system fails to show an ad. 
+**OnShowError** - Called when system fails to show an ad. Returns `ErrorMessage` string with an error message of what happened wrong.
 
 ## Banner refresh rate
 
