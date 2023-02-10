@@ -10,7 +10,7 @@
 * IOS
   * https://docs.unrealengine.com/5.0/en-US/setting-up-an-unreal-engine-project-for-ios/
   * XCode 14 or newer
-  * You will need UE source version in order to [compile with XCode 14](https://github.com/cleveradssolutions/CAS-Unreal/wiki/Building-Unreal-Engine-with-XCode-14).
+  * You will need UE source version in order to [compile with XCode 14](https://github.com/cleveradssolutions/CAS-Unreal/wiki/Building-Unreal-Engine-4-with-XCode-14).
   * Provision profiles or automatic signing enabled
 
 ## Download and install the plugin
