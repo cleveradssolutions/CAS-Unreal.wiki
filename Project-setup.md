@@ -9,8 +9,8 @@
   * SDK API Level - android-31
 * IOS
   * https://docs.unrealengine.com/5.0/en-US/setting-up-an-unreal-engine-project-for-ios/
-  * XCode 14 or newer
-  * You will need UE source version in order to [compile with XCode 14](https://github.com/cleveradssolutions/CAS-Unreal/wiki/Building-Unreal-Engine-4-with-XCode-14).
+  * XCode 14 to package project for IOS. XCode 13+ to build plugin for use in Editor.
+  * You will need UE source version in order to [compile with XCode 14 for IOS](https://github.com/cleveradssolutions/CAS-Unreal/wiki/Building-Unreal-Engine-4-with-XCode-14).
   * Provision profiles or automatic signing enabled
 
 ## Download and install the plugin
@@ -35,6 +35,9 @@ If you downloaded/cloned a version without binary files, you should also perform
 > ```cs
 > PrivateDependencyModuleNames.Add("CleverAdsSolutions");
 > ```
+
+> ⚠️ For building project for IOS platform you will need UE4 Github version in order to package game successfully using XCode 14. Make sure to follow [UE4 & XCode 14](https://github.com/cleveradssolutions/CAS-Unreal/wiki/Building-Unreal-Engine-4-with-XCode-14) guide
+
 
 ## Enable plugin
 
