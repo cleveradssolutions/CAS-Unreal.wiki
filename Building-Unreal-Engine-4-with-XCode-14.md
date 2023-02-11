@@ -8,7 +8,7 @@ https://docs.unrealengine.com/4.27/en-US/ProgrammingAndScripting/ProgrammingWith
 
 > Make sure you clone needed version of UE4 from certain tag, not from a main/master branch. 
 > 
-> For example `git clone --depth 1 --branch 4.27.2-release https://github.com/EpicGames/UnrealEngine/tree/4.27.2-release`
+> For example `git clone --depth 1 --branch 4.27.2-release git@github.com:EpicGames/UnrealEngine.git`
 
 ## Fix Unreal Engine 4 for XCode 14
 
