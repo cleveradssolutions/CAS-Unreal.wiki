@@ -1,5 +1,13 @@
 Interstitial ads are full-screen ads that cover the interface of their host app. They're typically displayed at natural transition points in the flow of an app, such as during the pause between levels in a game. When an app shows an interstitial ad, the user has the choice to either tap on the ad and continue to its destination or close it and return to the app.
 
+## Use Interstitial ads from C++
+
+If you want to use Interstitial ads from C++, you might need to add next includes in your cpp file:
+```cpp
+#include "CASSubsystem.h"
+#include "CASInterface_Interstitial.h"
+```
+
 ## Show Interstitial ad
 
 In order to show interstitial ad, call `CAS > Interstitial > Show` function.
