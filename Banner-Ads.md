@@ -1,5 +1,13 @@
 Banner ads are rectangular image or text ads that occupy a spot on screen. They stay on screen while users are interacting with the app, and can refresh automatically after a certain period of time. If you're new to mobile advertising, they're a great place to start.
 
+## Use Banner ads from C++
+
+If you want to use Banner ads from C++, you might need to add next includes in your cpp file:
+```cpp
+#include "CASSubsystem.h"
+#include "CASInterface_Banner.h"
+```
+
 ## Create banner
 
 In order to create banner call `CAS > Banner > CreateBanner` function.
