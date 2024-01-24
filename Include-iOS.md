@@ -4,11 +4,21 @@
 - [Install Cocoapods](#install-cocoapods)
 - [SKAdNetwork](#skadnetwork)
 ***
-## Install Cocoapods
-iOS dependencies are identified using  [Cocoapods](https://cocoapods.org). CocoaPods resolve is run as a post build process step.  
-Make sure that Cocoapods is installed: 
-In the Unity editor, select: `Assets > External Dependency Manager > iOS Resolver > Install Cocoapods`  
-
+## Install CocoaPods
+iOS dependencies are identified using  [CocoaPods](https://guides.cocoapods.org/using/getting-started.html).  
+CocoaPods resolve is run as a post build process step.  
+Make sure that CocoaPods is installed called terminal command:
+```sh
+pod --version
+```
+Install if not found command to Homebrew:
+```sh
+brew install cocoapods
+```
+Or RubyGems:
+```sh
+sudo gem install cocoapods
+```
 ## SKAdNetwork
 SKAdNetwork is a privacy safe method provided by Apple for ad networks to track installs. Up until iOS 14, most ad network campaign attribution has been based on a user's IDFA, but on iOS 14 and beyond, IDFAs will be less usable as a way to attribute which users have installed based on which ads they have interacted with.
 

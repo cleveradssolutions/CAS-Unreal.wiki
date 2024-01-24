@@ -26,6 +26,8 @@ To use the CAS Unreal Plugin from C++ scripts, you need add `CleverAdsSolutions`
 PublicDependencyModuleNames.Add("CleverAdsSolutions");
 ```
 
+<img width="671" alt="image" src="https://github.com/cleveradssolutions/CAS-Unreal/assets/22005013/0f7e845b-2bba-41dc-9e96-d8402a7fef72">
+
 ***
 > 🔗 **Done! What’s Next?**  
 > 

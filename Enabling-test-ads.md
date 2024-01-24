@@ -1,27 +1,48 @@
+This guide explains how to enable test ads in your ads integration. It's important to enable test ads during development so that you can click on them without charging CAS advertisers.
+
+> [!IMPORTANT]  
+> We strongly suggest that you enable test ads mode when you validate the integration. If you test with live traffic, some networks might flag this as fraudulent activity. 
+
+## There are two ways to get test ads:
+- [Enable test ad mode](#enable-test-ad-mode).
+- Disable test ad mode and [enable test devices](#enable-test-devices).
+
+## Enable test ad mode
 The quickest way to enable testing is to use test ad mode. The test ad mode are not associated with your CAS account, so there's no risk of your account generating invalid traffic when using these test ad mode.
 
-> ⚠️ Key Point: Make sure you disable test ad mode and replace test manager ID with your own ad manager ID before publishing your app!
+> [!WARNING]  
+> Make sure you disable test ad mode and replace test manager ID with your own ad manager ID before publishing your app!
 
-The easiest way to load test ads is to check `TestAds` option in `Project Settings > Clever Ads Solutions` under `Debug` category.
+1. In your Unity project, navigate to `Edit > Project Settings > Plugins > CAS.AI Config - [Platform]` to create and modify default settings for each native platform.
+2. Enable Test Ad mode.
+3. Use any no empty Manager ID. For example `demo` or your CAS Manager ID.
 
-![2023-01-21-20-44-20_CASPluginProject_-_Unreal_Editor](https://user-images.githubusercontent.com/9094898/213878531-a39e70ee-c39f-4fa6-a9e2-8f108af7e634.png)
-
-## Add test devices
-If you want to do more rigorous testing with production-looking ads, you can now configure your device as a test device and use your own manager id.
+<img width="774" alt="image" src="https://github.com/cleveradssolutions/CAS-Unreal/assets/22005013/6fdbc99f-1717-4a6f-b5aa-3c54b6b78ae1">
+## Enable test devices
+If you want to do more rigorous testing with production-looking ads, you can now configure your device as a test device and use your own manager id. Test devices can either be added programmatically.
 
 Follow the steps below to add your device as a test device.
-
 1. Run an app configured with the CAS on device.
-
-2. Check the logcat or IOS logs output for a message that looks like this: 
-   
-   `To get test ads on this device, set "12345678901234567890123456789012"`
-
+2. Check the console or logcat output for a message that looks like this:
+```
+To get test ads on this device, set "12345678901234567890123456789012"
+```
 3. Copy your alphanumeric test device ID to your clipboard.
+4. Modify project settings to set the test device ID.
 
-4. Open `Project Settings > Clever Ads Solutions` and add your device ID to **Test Devices** list under `Debug` category.
+> [!NOTE]  
+> Be sure to remove the test devices before you release your app.
 
-![image](https://user-images.githubusercontent.com/9094898/216821068-9346f4f5-2e1e-45dc-8c6b-a8e2c0113272.png)
+5. Re-run your app. 
+6. Well done, ads on this device are safe to click. Requests, impressions, and clicks on ads in test mode will not show up in your account's reports.
 
-Re-run your app.
-Well done, ads on this device are safe to click. Requests, impressions, and clicks on ads in test mode will not show up in your account's reports.
+***
+>  🔗 **Done! What’s Next?**  
+>
+> - Follow the instructions below to Test the integration:
+>   - [Verify Integration](Verify-Integration)
+> - Follow the instructions below to implement Ad Formats:
+>   - [Banner Ads](Banner-Ads)
+>   - [Interstitial Ads](Interstitial-Ads)
+>   - [Rewarded Ads](Rewarded-Ads)
+>   - [App Open Ads](App-Open-Ads)

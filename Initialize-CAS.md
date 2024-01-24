@@ -1,36 +1,38 @@
-Before you could show ads to a user, you must Initialize Clever Ads Solution plugin.
+To display ads, you must initialize the Mobile Ads once, ideally at app launch.  
 
-> ⚠️Do not use Ad interfaces before initializing the plugin. This may lead to errors or even an app crash!
-
-![CASInit](https://user-images.githubusercontent.com/9094898/216824613-2878bf43-8a3b-405c-a928-e21513eb8547.gif)
 ```cpp
-#include "CASSubsystem.h"
+#include "CASMobileAds.h"
 
-// ...
-
-UCAS::Get(this)->Init();
+UCASMobileAds::OnAdsInitialized.AddLambda([this](const FCASInitialConfig &Config) {
+    if (Config.Error.IsEmpty()) {
+        // Ads initialization completed
+    } else {
+        // Ads initialization failed with Config.Error
+    }
+});
+UCASMobileAds::InitializeMobileAds();
 ```
-> ⚠️You can get CAS subsystem from any Actor, Component or UserWidget. But if you need to get CAS from an Object instance, this class should have GetWorld() function overriden.
+<img width="271" alt="image" src="https://github.com/cleveradssolutions/CAS-Unreal/assets/22005013/f21f80c2-7300-4211-8b4f-fea429bf8171">
 
-You can also check whenever CAS was initialized. Use `IsInitialized` if you are unsure before using ad interfaces or want to do additional checks.
-
-![2023-01-23-15-13-18_CASDemoWidget](https://user-images.githubusercontent.com/9094898/214026478-455fe237-e957-4681-8296-33f44bcbc9f5.png)
+## Check initialized ads
+You can also check whenever CAS was initialized. Use `IsInitializedAds` if you are unsure before using ad interfaces or want to do additional checks.
 ```cpp
-UCAS::Get(this)->IsInitialized();
+UCASMobileAds::IsInitializedAds();
 ```
-
-You can also bind an event to CAS Initialize callback.
-
-![2023-02-05-15-50-59_CASDemoWidget](https://user-images.githubusercontent.com/9094898/216818298-68b6f89a-904d-4b0b-97d4-bc620172f2fc.png)
-```cpp
-UCAS::Get(this)->OnInitialized().AddDynamic(this, &AMyActor::OnCASInitialized); // Bind to UFUNCTION
-```
-
+<img width="144" alt="image" src="https://github.com/cleveradssolutions/CAS-Unreal/assets/22005013/996180e1-58f8-4c0e-9f63-e95267403149">
 ## Retrieve the Version Number
 
 To programmatically retrieve the SDK version number at runtime, the plugin provides the following method:
-
-![2023-01-23-15-05-22_CASDemoWidget](https://user-images.githubusercontent.com/9094898/214024759-7da5c2f5-5faa-48f8-8908-53c64606f776.png)
 ```cpp
-UCAS::Get(this)->GetGeneralInerface()->GetCASVersion();
+UCASMobileAds::GetMobileAdsVersion();
 ```
+<img width="178" alt="image" src="https://github.com/cleveradssolutions/CAS-Unreal/assets/22005013/b9c194e7-7b1a-4d2d-9bf1-7bd3d67322d3">
+
+***
+>  🔗 **Done! What’s Next?**  
+>
+> - Explore and configure [Targeting options](Targeting-options)
+> - Follow the instructions below to Test the integration:
+>   - [Enabling test ads](Enabling-test-ads)
+>   - [Verify Integration](Verify-Integration)
+> - Learn about [Privacy Regulations](Privacy-Regulations)
