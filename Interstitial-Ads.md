@@ -1,86 +1,109 @@
+> :zap: Before you start  
+> Make sure you have correctly [Initialize Ads](Initialize-CAS). 
+ 
 Interstitial ads are full-screen ads that cover the interface of their host app. They're typically displayed at natural transition points in the flow of an app, such as during the pause between levels in a game. When an app shows an interstitial ad, the user has the choice to either tap on the ad and continue to its destination or close it and return to the app.
 
-## Use Interstitial ads from C++
-
-If you want to use Interstitial ads from C++, you might need to add next includes in your cpp file:
+## Load an Ad
+Call manual load ad before each show if `Autoload Interstitial Ads` not checked.  
+In Blueprints you can use Load node just for register Loaded/Failed events.
 ```cpp
-#include "CASSubsystem.h"
-#include "CASInterface_Interstitial.h"
+UCASMobileAds::LoadInterstitialAd();
 ```
+<img width="235" alt="image" src="https://github.com/cleveradssolutions/CAS-Unreal/assets/22005013/68f7072d-72c8-4d3f-9677-254813d5f8dc">
 
-## Show Interstitial ad
+> [!NOTE]  
+> The `Event Once` checkbox will fire the Loaded/Failed event only once. Otherwise, events can be triggered many times while the game world exists if `Autoload Ads` used.
 
-In order to show interstitial ad, call `CAS > Interstitial > Show` function.
-
-![2023-01-17-20-35-38_CASDemoWidget](https://user-images.githubusercontent.com/9094898/213013928-c3f018a9-9972-435a-95f3-6673ba7b53fd.png)
+## Ad Availability
+You can ask for the ad availability directly by calling the following function:
 ```cpp
-UCAS::Get(this)->GetInterstitialInterface()->Show();
+bool AdLoaded = UCASMobileAds::IsInterstitialAdReady();
 ```
+<img width="179" alt="image" src="https://github.com/cleveradssolutions/CAS-Unreal/assets/22005013/03908e23-0cf3-4a8c-b0e5-414a3847cecb">
+> [!IMPORTANT]  
+> We don’t recommend waiting for `IsInterstitialAdReady` to change each frame. This method call the native SDK and can affect the performance of your game.  
+> Subscribe to the `OnInterstitialAdLoaded` event instead.
 
-## Interstitial ad status
-You can check if interstitial ad is ready by calling `CAS > Interstitial > IsReady`.
+## Ad events
+To further customize the behavior of your ad, you can hook into a number of events in the ad's lifecycle: loading, opening, closing, and so on. Listen for these events by registering a delegate for the appropriate event, as shown below.
 
-![2023-01-17-20-35-49_CASDemoWidget](https://user-images.githubusercontent.com/9094898/213014169-f406c4b5-8a2e-49d6-b0c3-6dbda5ef18bd.png)
 ```cpp
-UCAS::Get(this)->GetInterstitialInterface()->IsReady();
+// Called when ad ready to shown.
+UCASMobileAds::OnInterstitialAdLoaded.AddLambda([=](){
+    UE_LOG(LogTemp, Log, TEXT("Interstitial loaded"));
+});
+// Called when ad failed to load with error.
+UCASMobileAds::OnInterstitialAdLoadFailed.AddLambda([=](ECASError Error){
+    UE_LOG(LogTemp, Log, TEXT("Interstitial failed to load: %s"),
+        UCASMobileAds::GetAdsErrorMessage(Error));
+});
+// Called when the ad shown.
+UCASMobileAds::OnInterstitialAdDisplayed.AddLambda([=](){
+    UE_LOG(LogTemp, Log, TEXT("Interstitial displayed"));
+});
+// Called when the ad is failed to display.
+UCASMobileAds::OnInterstitialAdShowFailed.AddLambda([=](ECASError Error){
+    UE_LOG(LogTemp, Log, TEXT("Interstitial failed to show: %s"),
+        UCASMobileAds::GetAdsErrorMessage(Error));
+});
+// Called when the user clicks on the Ad.
+UCASMobileAds::OnInterstitialAdClicked.AddLambda([=](){
+    UE_LOG(LogTemp, Log, TEXT("Interstitial clicked"));
+});
+// Called when the ad is closed.
+UCASMobileAds::OnInterstitialAdDismissed.AddLambda([=](){
+    UE_LOG(LogTemp, Log, TEXT("Interstitial dismissed"));
+});
 ```
+> [!NOTE]  
+> Ad events in Blueprints are registered in the Load and Show nodes. Each new Load/Show Ad node cancels previous node events.
 
-## Manual load Interstitial ads
-
-> ⭐ By default, the auto-load ads mode is used and a load method does not need to be called. Call manual load ad before each show if you use LoadingManagerMode.Manual only.
-
-![2023-01-21-00-08-04_CASDemoWidget](https://user-images.githubusercontent.com/9094898/213796440-9741fe57-fb54-47fe-bbe7-7b782a29da87.png)
+## Show the Ad
+To display the ad, call the following method:
 ```cpp
-UCAS::Get(this)->GetInterstitialInterface()->Load();
+UCASMobileAds::ShowInterstitialAd();
 ```
-
-## Interstitial ad events
-
-The plugin has several delegates that you can bind to your events or functions. Use those to perform some actions after ads callbacks.
-
-![2023-01-17-21-15-29_CASDemoWidget](https://user-images.githubusercontent.com/9094898/213807651-85dbd48f-21b9-4e50-a38b-31d1753d2513.png)
-```cpp
-UCAS::Get(this)->GetInterstitialInterface()->OnClicked.AddDynamic(this, &AMyActor::OnAdClicked); // Bind to UFUNCTION
-```
-
-### List of Interstitial ad events
-
-**OnShown** - Called when ad gets shown to a user. Returns `ImpressionInfo` structure with all the info about current impression.
-
-**OnLoaded** - Called when ad gets loaded and became ready to show. Use IsReady() to make additional check.
-
-**OnClosed** - Called when ad gets closed by a user.
-
-**OnClicked** - Called when user clicks on ad.
-
-**OnCompleted** - Called when ad completes to show.
-
-**OnShowError** - Called when system fails to show an ad. Returns `ErrorMessage` string with an error message of what happened wrong.
-
-**OnLoadError** - Called when system fails to load an ad. Returns `ErrorMessage` string with an error message of what happened wrong.
+<img width="177" alt="image" src="https://github.com/cleveradssolutions/CAS-Unreal/assets/22005013/9a297629-84bd-487f-895b-eab9e060a22d">
 
 ## Minimum interval between impressions
-You can limit the posting of an interstitial ad to a period of time in seconds after the ad is closed, during which display attempts will fail. Unlimited by default 0 seconds.
+You can limit the posting of an interstitial ad to a period of time in seconds after the ad is closed, during which display attempts will fail.
+That the interval starts only after the Interstitial Ad **closes** `OnInterstitialAdDismissed`.  
+During interval after ad closed, display attempts will fire event `OnInterstitialAdShowFailed` with `ECASError::IntervalNotYetPassed`.  
 
-That the interval starts only after the Interstitial Ad closes AdCallback.onClosed(). During the interval after ad closed, display attempts will fire event AdCallback.onShowFailed().
-
-You can specify minimal interval before initialization in `Projects Settings > Clever Ads Solutions` under `Ad Settings` category.
-
-![2023-02-05-15-14-01_Project_Settings](https://user-images.githubusercontent.com/9094898/216815631-2bba7a3a-7fcd-48e5-9f47-823e078aa774.png)
-
-To set interval manually, you can call `CAS > Interstitial > SetMinimumInterval` function:
-
-![2023-02-05-15-11-50_CASDemoWidget](https://user-images.githubusercontent.com/9094898/216815506-96c3d7d8-880b-4b46-909b-9a058df77ca4.png)
+Change the interstitial ad impression interval using the following method:
 ```cpp
-UCAS::Get(this)->GetInterstitialInterface()->SetMinimumInterval(30);
+UCASMobileAds::SetInterstitialAdMinimumInterval(Interval);
 ```
+<img width="248" alt="image" src="https://github.com/cleveradssolutions/CAS-Unreal/assets/22005013/647e9fa9-a3d4-401c-8c58-ef98f4451f72">
 
-
-If you need to wait for a period of time after the start of the app or after showing a Rewarded Ad until the next Interstitial Ad impression, then call the following method:
-
-![2023-02-05-15-11-55_CASDemoWidget](https://user-images.githubusercontent.com/9094898/216815504-db4c0c7b-bb2b-4359-b458-241bc5bf02cf.png)
+If you need to wait for a period of time after the start of the game or after showing a Rewarded Ad until next Interstitial Ad impression then please call the following method:
 ```cpp
-UCAS::Get(this)->GetInterstitialInterface()->RestartInterval();
+UCASMobileAds::RestartInterstitialAdInterval();
 ```
+<img width="213" alt="image" src="https://github.com/cleveradssolutions/CAS-Unreal/assets/22005013/2604a523-ddc9-4a4b-8005-0732a932e890">
 
-> ⭐ We recommend to define the interstitial ad impression interval once before mediation manager is initialized to be able to override the value remotely via the web interface.
+> [!NOTE]  
+> We recommend define the interstitial ad impression interval once before mediation manager is initialized to be able to override the value remotely via the web interface.
+
+## Muted Ads Sounds
+Sounds in Interstitial and Rewarded ads mute state. Disabled by default.  
+```cpp
+UCASMobileAds::SetAdsMuted(Mute);
+```
+<img width="134" alt="image" src="https://github.com/cleveradssolutions/CAS-Unreal/assets/22005013/04b168b5-76f3-41cb-a3de-8f11de858d77">
+## Some best practices
+- **Consider whether interstitial ads are the right type of ad for your app.**  
+Interstitial ads work best in apps with natural transition points. The conclusion of a task within an app, such as sharing an image or completing a game level, creates such a point. Because the user is expecting a break in the action, it's easy to present an interstitial ad without disrupting their experience. Make sure you consider at which points in your app's workflow you'll display interstitial ads and how the user is likely to respond.  
+- **Remember to pause the action when displaying an interstitial ad.**  
+There are a number of different types of interstitial ads: text, image, video, and more. It's important to make sure that when your app displays an interstitial ad, it also suspends its use of some resources to allow the ad to take advantage of them. For example, when you make the call to display an interstitial ad, be sure to pause any audio output being produced by your app. You can resume playing sounds in the `OnInterstitialAdClosed` event handler, which will be invoked when the user has finished interacting with the ad. In addition, consider temporarily halting any intense computation tasks (such as a game loop) while the ad is being displayed. This will make sure the user doesn't experience slow or unresponsive graphics or stuttered video.
+- **Don't flood the user with ads.**  
+While increasing the frequency of interstitial ads in your app might seem like a great way to increase revenue, it can also degrade the user experience and lower clickthrough rates. Make sure that users aren't so frequently interrupted that they're no longer able to enjoy the use of your app.
+
+***
+>  🔗 **Done! What’s Next?**  
+>
+> - Try another ad format:
+>   - [Banner Ads](Banner-Ads)
+>   - [MREC Ads](MREC-Ads)
+>   - [Rewarded Ads](Rewarded-Ads)
+> - Read more about [Impression level data](Impression-Level-Data).

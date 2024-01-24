@@ -1,3 +1,6 @@
+> [!WARNING]
+> Wiki documentation is being updated.
+
 The Return Ads which is displayed once the user returns to your application after a certain period of time.
 To minimize the intrusiveness, short time periods are ignored.
 Return ads are disabled by default.

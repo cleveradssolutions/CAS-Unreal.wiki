@@ -1,3 +1,6 @@
+> [!WARNING]
+> Wiki documentation is being updated.
+
 When you use the CAS SDK, Clever Ads Solutions requires you to correctly set flags that indicate whether users located in certain geographic areas, including in the European Union, European Economic Area, United Kingdom, and Switzerland (collectively, the "European Countries"), have provided opt-in consent for the collection and use of personal data for interest-based advertising. CAS also requires you to set flags indicating whether users are in an age-restricted category or if California users have opted out of sale of their information.
 
 A detailed article on the use of user data can be found in the [Privacy Policy](https://cleveradssolutions.com/privacy-policy).

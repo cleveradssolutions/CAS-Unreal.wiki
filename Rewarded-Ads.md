@@ -1,69 +1,86 @@
-Rewarded ads are full-screen ads that cover the interface of their host app. They're typically displayed at natural transition points in the flow of an app, such as during the pause between levels in a game. When an app shows an interstitial ad, the user has the choice to either tap on the ad and continue to its destination or close it and return to the app.
-
-## Use Rewarded ads from C++
-
-If you want to use Rewarded ads from C++, you might need to add next includes in your cpp file:
+> :zap: Before you start  
+> Make sure you have correctly [Initialize Ads](Initialize-CAS). 
+ 
+ Rewarded ads are ads that users have the option of interacting with in exchange for in-app rewards. 
+## Load an Ad
+Call manual load ad before each show if `Autoload Rewarded Ads` not checked.  
+In Blueprints you can use Load node just for register Loaded/Failed events.
 ```cpp
-#include "CASSubsystem.h"
-#include "CASInterface_Rewarded.h"
+UCASMobileAds::LoadRewardedAd();
 ```
+<img width="234" alt="image" src="https://github.com/cleveradssolutions/CAS-Unreal/assets/22005013/f6c75b70-6af0-4308-a646-6be60ba7f096">
 
-## Show Rewarded ad
+> [!NOTE]  
+> The `Event Once` checkbox will fire the Loaded/Failed event only once. Otherwise, events can be triggered many times while the game world exists if `Autoload Ads` used.
 
-In order to show interstitial ad, call `CAS > Rewarded > Show` function.
-
-![2023-01-17-20-36-22_CASDemoWidget](https://user-images.githubusercontent.com/9094898/213014321-6c3053f5-7a80-4df4-a8f7-c7e0b7187597.png)
+## Ad Availability
+You can ask for the ad availability directly by calling the following function:
 ```cpp
-UCAS::Get(this)->GetRewardedInterface()->Show();
+bool AdLoaded = UCASMobileAds::IsRewardedAdReady();
 ```
+<img width="175" alt="image" src="https://github.com/cleveradssolutions/CAS-Unreal/assets/22005013/9489365c-b427-4975-abc5-2ad470c84e2a">
 
-## Rewarded ad status
-You can check if a rewarded ad is ready by calling `CAS > Rewarded > IsReady`.
+> [!IMPORTANT]  
+> We don’t recommend waiting for `IsRewardedAdReady` to change each frame. This method call the native SDK and can affect the performance of your game.  
+> Subscribe to the `OnRewardedAdLoaded` event instead.
 
-![2023-01-17-20-36-32_CASDemoWidget](https://user-images.githubusercontent.com/9094898/213014335-3b0a90df-6fc9-4b47-a915-3de6fcad5610.png)
+## Ad events
+To further customize the behavior of your ad, you can hook into a number of events in the ad's lifecycle: loading, opening, closing, and so on. Listen for these events by registering a delegate for the appropriate event, as shown below.
+
 ```cpp
-UCAS::Get(this)->GetRewardedInterface()->IsReady();
+// Called when user earned reward.
+UCASMobileAds::OnRewardedAdEarnedReward.AddLambda([=](){
+    UE_LOG(LogTemp, Log, TEXT("User Earned reward"));
+});
+// Called when ad ready to shown.
+UCASMobileAds::OnRewardedAdLoaded.AddLambda([=](){
+    UE_LOG(LogTemp, Log, TEXT("Rewarded loaded"));
+});
+// Called when ad failed to load with error.
+UCASMobileAds::OnRewardedAdLoadFailed.AddLambda([=](ECASError Error){
+    UE_LOG(LogTemp, Log, TEXT("Rewarded failed to load: %s"),
+        UCASMobileAds::GetAdsErrorMessage(Error));
+});
+// Called when the ad shown.
+UCASMobileAds::OnRewardedAdDisplayed.AddLambda([=](){
+    UE_LOG(LogTemp, Log, TEXT("Rewarded displayed"));
+});
+// Called when the ad is failed to display.
+UCASMobileAds::OnRewardedAdShowFailed.AddLambda([=](ECASError Error){
+    UE_LOG(LogTemp, Log, TEXT("Rewarded failed to show: %s"),
+        UCASMobileAds::GetAdsErrorMessage(Error));
+});
+// Called when the user clicks on the Ad.
+UCASMobileAds::OnRewardedAdClicked.AddLambda([=](){
+    UE_LOG(LogTemp, Log, TEXT("Rewarded clicked"));
+});
+// Called when the ad is closed.
+UCASMobileAds::OnRewardedAdDismissed.AddLambda([=](){
+    UE_LOG(LogTemp, Log, TEXT("Rewarded dismissed"));
+});
 ```
+> [!NOTE]  
+> Ad events in Blueprints are registered in the Load and Show nodes. Each new Load/Show Ad node cancels previous node events.
 
-## Manual load Rewarded ads.
-
-> ⭐ By default, the auto-load ads mode is used and a load method does not need to be called. Call manual load ad before each show if you use LoadingManagerMode.Manual only.
-
-![2023-01-21-00-00-33_CASDemoWidget](https://user-images.githubusercontent.com/9094898/213796864-fa6a71fd-dda2-40fe-ba85-0feeb89ad5bc.png)
+## Show the Ad
+Before displaying a rewarded ad to users, you must present the user with an explicit choice to view rewarded ad content in exchange for a reward. Rewarded ads must always be an opt-in experience.
 ```cpp
-UCAS::Get(this)->GetRewardedInterface()->Load();
+UCASMobileAds::ShowRewardedAd();
 ```
-
-## Rewarded ad events
-
-The plugin has several delegates that you can bind to your events or functions. Use those to perform some actions after ads callbacks.
-
-![2023-01-21-01-18-25_CASDemoWidget](https://user-images.githubusercontent.com/9094898/213809151-fa77b60e-21a9-45dc-a602-924032b354df.png)
+<img width="196" alt="image" src="https://github.com/cleveradssolutions/CAS-Unreal/assets/22005013/f556d773-3a05-4d93-ae67-eb535efabc01">
+When you show a rewarded ad, you will subscribe to `OnRewardedAdEarnedReward` event to handle reward.
+## Muted Ads Sounds
+Sounds in Rewarded and Rewarded ads mute state. Disabled by default.  
 ```cpp
-UCAS::Get(this)->GetRewardedInterface()->OnClicked.AddDynamic(this, &AMyActor::OnAdClicked); // Bind to UFUNCTION
+UCASMobileAds::SetAdsMuted(Mute);
 ```
+<img width="134" alt="image" src="https://github.com/cleveradssolutions/CAS-Unreal/assets/22005013/04b168b5-76f3-41cb-a3de-8f11de858d77">
 
-### List of Rewarded ad events
-
-**OnShown** - Called when ad gets shown to a user. Returns `ImpressionInfo` structure with all the info about current impression.
-
-**OnLoaded** - Called when ad gets loaded and became ready to show. Use IsReady() to make additional check.
-
-**OnClosed** - Called when ad gets closed by a user.
-
-**OnClicked** - Called when user clicks on ad.
-
-**OnCompleted** - Called when ad completes to show.
-
-**OnShowError** - Called when system fails to show an ad. Returns `ErrorMessage` string with an error message of what happened wrong.
-
-**OnLoadError** - Called when system fails to load an ad. Returns `ErrorMessage` string with an error message of what happened wrong.
-
-## Allow Interstitial ads
-Sometimes a situation occurs when filling Rewarded ads is not enough, in this case, you can allow the display of Interstitial ads to receiving a reward in any case. This option will compare ad cost and serve regular interstitial ads when rewarded video ads are expected to generate less revenue.
-Interstitial Ads does not require watching the video to the end, but the `OnComplete` event will be invoked in any case.
-
-Disabled by default. To enable, check **Allow Interstitial When Rewards Cost Are Lower** in `Project Settings > Clever Ads Solutions` under `Ad Settings` category.
-
-![2023-02-05-15-37-47_Project_Settings](https://user-images.githubusercontent.com/9094898/216816512-20a89c60-c206-4542-bdcd-3125e787700a.png)
-
+***
+>  🔗 **Done! What’s Next?**  
+>
+> - Try another ad format:
+>   - [Banner Ads](Banner-Ads)
+>   - [MREC Ads](MREC-Ads)
+>   - [Interstitial Ads](Interstitial-Ads)
+> - Read more about [Impression level data](Impression-Level-Data).
