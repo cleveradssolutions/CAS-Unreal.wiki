@@ -1,49 +1,47 @@
-> [!WARNING]
-> Wiki documentation is being updated.
-
-CleverAdsSolutions enables you to access detailed information for each impression through the impressions callback APIs. The information includes, for example, which demand source served the ad, the expected or exact revenue associated with it. In addition, it contains granular details to allow you to analyze and, ultimately, optimize user acquisition strategies.
+> :zap: Before you start  
+> Make sure you have correctly [Initialize CAS](Initialize-CAS). 
+ 
+CAS.AI enables you to access detailed information for each impression through the impressions callback APIs. The information includes, for example, which demand source served the ad, the expected or exact revenue associated with it. In addition, it contains granular details to allow you to analyze and, ultimately, optimize user acquisition strategies. 
 
 ## Ad Impression
+`FCASImpressionInfo` is an struct for getting detailed information about the current ad impression, such as revenue and ad creative details.  
 
-Each ad format has a callback to receive an `FCASImpressionInfo` structure with all the info about current impression.
-The code below demonstrates how to handle impression events for Interstitial ad:
-
-![2023-02-05-16-24-30_CASDemoWidget](https://user-images.githubusercontent.com/9094898/216818788-d62637a9-8dda-4d92-8713-1786272c4b16.png)
 ```cpp
 
-// ------- .h
-
-#include "CleverAdsSolutions/CASDefines.h"
-// Other includes
-
-UCLASS()
-class AMyActor : AActor
-{
-  GENERATED_BODY()
-
-  virtual void BeginPlay() override;
-
-  UFUNCTION()
-  void OnInterstitialShown(FCASImpressionInfo Impression);
-
-  // ...
-};
-
-// ------- .cpp
-
-// Other includes
-#include "CleverAdsSolutions/CASSubsystem.h"
-
-void AMyActor::BeginPlay()
-{
-  Super::BeginPlay();
-
-  UCAS::Get(this)->GetRewardedInterface()->OnShown.AddDynamic(this, &AMyActor::OnInterstitialShown);
-}
-
-void AMyActor::OnInterstitialShown(FCASImpressionInfo Impression)
-{
-  UE_LOG(LogTemp, Log, TEXT("Ad shown from network: %s with CPM: %f$"), *Impression.Network, Impression.RevenueCPM);
-}
-
+UCASMobileAds::OnAdsImpression.AddLambda([=](const FCASImpressionInfo& info){
+    // Get ad details using info parameter
+});
 ```
+<img width="576" alt="image" src="https://github.com/cleveradssolutions/CAS-Unreal/assets/22005013/3500af59-316b-4e78-a8c1-8b5006fcd43c">
+### Ad revenue
+The revenue generated for the 1000 impressions in USD. 
+```cpp
+float cpm = info.RevenueCPM;
+```
+
+### Ad creative
+You can also retrieve information about the current ad (such as its mediated network and creative ID), and you will be able to report creative issues for that ad to our Ad review team.
+```cpp
+FString PlacementType = info.PlacementType;
+FString CreativeId = info.CreativeID;
+FString NetworkName = info.Network;
+FString NetworkUnitId = info.UnitID;
+```
+
+> [!WARNING]  
+> `impression.creativeIdentifier` may return empty string.
+
+### User ad summary 
+CAS count the number of ad impressions and the total revenue of all formats at the time of a new impression. 
+```cpp
+int totalImpressions = info.TotalImpressions;
+float totalRevenue = info.LifetimeRevenue;
+```
+
+> [!NOTE]  
+> Progress is saved between sessions until the user clears your app's data.
+
+## Automatic collect ad revenue
+The CleverAdsSolution SDK have feature to automatically logs the [ad_impression](https://firebase.google.com/docs/reference/android/com/google/firebase/analytics/FirebaseAnalytics.Event#public-static-final-string-ad_impression) event whenever your users see an ad impression. Optionally, the alternative event name can be `CAS_Impression`.  
+
+⭐ Contact support for details of enabling automatic logs the events to Google Analytics from your CAS application.
