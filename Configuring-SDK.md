@@ -23,6 +23,9 @@
 > Make sure you have correctly [setup project](Home).  
 
 In your Unreal project editor, navigate to `Edit > Project Settings > Plugins > CAS.AI Config - [Platform]` to modify default configuration for each native platform.  
+
+<img width="650" alt="image" src="https://github.com/cleveradssolutions/CAS-Unreal/assets/22005013/6fdbc99f-1717-4a6f-b5aa-3c54b6b78ae1">
+
 > [!NOTE]  
 > Repeat the following steps for Android and iOS platforms.
 
@@ -35,12 +38,17 @@ In most cases, a CAS App Id is the same as the Android App's package name, and t
 - In a real app, it is important that you use your actual CAS App ID.  
 ## Autoload ad formats
 Select the advertisement formats that will be loaded automatically after the ads initialization. The chosen ad formats will also be automatically loaded after being displayed or encountering a loading error. In this case, you may choose not to use the ad loading functions and instead simply call the ad display functions when needed. The ad will be displayed if it is ready; otherwise, a failure event will be triggered.
+- [x]  Autoload Banner Ads
+- [x]  Autoload MRec Ads
+- [x]  Autoload Interstitial Ads
+- [x]  Autoload Rewarded Ads
 
 > [!WARNING]  
 > Do not select ad formats that you do not intend to show to the user, as it will impact the performance of the application.
 
 ## Enabling test ads
 Read about Test ads mode and Test Device Ids [here](Enabling-test-ads).
+- [x] TestAdsMode
 
 ## Target app audience
 Select the audience your game is targeting.  
@@ -53,10 +61,13 @@ Select the audience your game is targeting.
 
 ## Auto Consent Flow
 Select to automatic ask for consent from the user on ads initialization. To get consent for collecting personal data of your users, we suggest you use a built-in Consent Flow, comes with a pre-made consent form that you can easily present to your users.
+- [x] Auto Consent Flow
+
 > [!TIP]  
 > Read more about [User Consent Flow](User-Consent-Flow).
-## Use Advertising ID
+## Use Advertising Id
 The Advertising ID is a unique, user-resettable ID for advertising, provided by Google Play services ([AD_ID](https://support.google.com/googleplay/android-developer/answer/6048248?hl=en)) or by Apple ([IDFA](https://developer.apple.com/documentation/adsupport/asidentifiermanager/advertisingidentifier)). Crucial for mobile attribution, i.e. tracking the user journey, its purpose is to measure user interactions with ad campaigns and track events like installs and in-app activity.
+- [x] Use Advertising Id
 ## User Tracking Usage Description (iOS Only)
 If your app calls the App Tracking Transparency API, you must provide custom text, known as a _usage-description string_, which displays as a system-permission alert request. The usage-description string tells the user why the app is requesting permission to use data for tracking the user or the device. The user has the option to grant or deny the authorization request.
 > [!TIP]  
@@ -68,8 +79,8 @@ Provide a link to the app's Privacy Policy so that it is presented to the user i
 > If you don't define a link to your application's policy, the user will follow the link to [Clever Ads Solutions policy](https://cleveradssolutions.com/privacy-policy).
 ## Include Ads Solution
 Clever Ads Solutions provide ready-made solutions for you to choose from.
-- An **Optimal Ads Solutions** contains a number of stable partner networks that are recommended for use in most applications.  
-- A **Families Ads Solutions** designed for applications tagged at a children's audience.  
+- [ ] An **Optimal Ads Solutions** contains a number of stable partner networks that are recommended for use in most applications.  
+- [ ] A **Families Ads Solutions** designed for applications tagged at a children's audience.  
   - For Android, solution is fully compatible with apps in the [Google Plays Families Policy](Google-Plays-Families-Policy).
   - For iOS, solution is NOT intended for apps in [Apple Kids Category].
 

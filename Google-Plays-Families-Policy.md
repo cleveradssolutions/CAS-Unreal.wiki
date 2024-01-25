@@ -13,4 +13,5 @@ The [advertising ID](https://support.google.com/googleplay/android-developer/ans
 With Android 12 many mediation partners are starting to include the `com.google.android.gms.permission.AD_ID` permission in the SDK’s library manifest but Families Policy, require that apps not use the Ad ID.  
 You must prevent the permission from getting merged into your app by including the following element in your manifest.  
 
-To do this, just uncheck for `Use Advertiser Id` option in `Edit > Project Settings > Plugins > CAS.AI Config - Android` window.
+Navigate `Edit > Project Settings > Plugins > CAS.AI Config - Android` window and uncheck property:
+ - [ ]  Use Advertiser Id

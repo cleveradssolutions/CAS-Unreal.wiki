@@ -12,7 +12,7 @@ UCASMobileAds::OnAdsImpression.AddLambda([=](const FCASImpressionInfo& info){
     // Get ad details using info parameter
 });
 ```
-<img width="576" alt="image" src="https://github.com/cleveradssolutions/CAS-Unreal/assets/22005013/3500af59-316b-4e78-a8c1-8b5006fcd43c">
+<img width="468" alt="image" src="https://github.com/cleveradssolutions/CAS-Unreal/assets/22005013/e219d15a-c390-46d4-b6b4-6231b5c2cb82">
 ### Ad revenue
 The revenue generated for the 1000 impressions in USD. 
 ```cpp

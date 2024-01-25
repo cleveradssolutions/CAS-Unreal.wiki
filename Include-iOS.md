@@ -31,7 +31,8 @@ You should disable Bitcode by navigating to `Edit > Project Settings > Platforms
 ## Modern XCode build issue
 The Modern XCode build does not copy additional resources correctly.  
 
-You can check whether the Modern Xcode build is active for of your project in 5.3+ by navigating to `Edit > Project Settings > Platforms > Xcode Projects` and examining the `Modernized Xcode` property.
+You can check whether the Modern Xcode build is active for of your project in 5.3+ by navigating to `Edit > Project Settings > Platforms > Xcode Projects` and examining the property:
+ - [ ] Modernized Xcode
 
 > [!NOTE]  
 > If you are not using the Modern Xcode build, feel free to skip this step; the file will be successfully copied automatically.
@@ -46,6 +47,8 @@ Please follow the steps below for the correct copying of resources into the appl
 ```
 UnrealProjectRoot/Plugins/CAS-Unreal/Source/ThirdParty/IOS/cas_settings.json
 ```
+<img width="650" alt="image" src="https://github.com/cleveradssolutions/CAS-Unreal/assets/22005013/23efd1a1-8cdd-49cf-a7c2-0e47fab2721d">
+
 > [!NOTE]  
 > The resource file name may have any prefix depending on the application identifier; you should not rename the file.
 ## SKAdNetwork
