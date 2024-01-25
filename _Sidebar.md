@@ -15,6 +15,7 @@
 - [Initialize Ads](Initialize-CAS)
 - [Privacy Regulations](Privacy-Regulations)  
 - [User Consent Flow](User-Consent-Flow)
+- [Targeting Options](Targeting-options)
 - Ad Formats
   - [Banner Ad](Banner-Ads)
   - [MREC Ad](MREC-Ads)

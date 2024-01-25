@@ -32,8 +32,3 @@ PublicDependencyModuleNames.Add("CleverAdsSolutions");
 > 🔗 **Done! What’s Next?**  
 > 
 > - [Configuring native SDK](Configuring-SDK)
-
-
-Disable Bitcode
-
-Building with bitcode is no longer supported. [Apple deprecated Bitcode](https://developer.apple.com/documentation/Xcode-Release-Notes/xcode-14-release-notes) in Xcode 14.

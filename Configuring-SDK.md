@@ -64,6 +64,8 @@ If your app calls the App Tracking Transparency API, you must provide custom tex
 ## Privacy Policy URL
 Provide a link to the app's Privacy Policy so that it is presented to the user in the consent dialog.
 
+> [!NOTE]  
+> If you don't define a link to your application's policy, the user will follow the link to [Clever Ads Solutions policy](https://cleveradssolutions.com/privacy-policy).
 ## Include Ads Solution
 Clever Ads Solutions provide ready-made solutions for you to choose from.
 - An **Optimal Ads Solutions** contains a number of stable partner networks that are recommended for use in most applications.  
