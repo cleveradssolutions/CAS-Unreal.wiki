@@ -1,5 +1,6 @@
 ## Integration
 - [Project Setup](Home)
+- [Configuring SDK](Configuring-SDK)
 - [Include Android](Include-Android)
   - [Google Play’s Families Policy](Google-Plays-Families-Policy)
 - [Include iOS](Include-iOS)  
