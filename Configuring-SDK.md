@@ -107,10 +107,6 @@ In the following table, you can see all the ad networks supported by Clever Ads 
 
 > [!WARNING]  
 > Some ad networks require you to do Additional integration steps: [Meta AudienceNetwork](Additional-Meta-AudienceNetwork-steps)
-
-> [!IMPORTANT]  
-> Changing dependencies will change the Android project setting. Use Android Resolver at bottom of the window after the dependencies changed.
-
 ## Advanced Integration
 Advanced integration makes it possible to choose any variations of mediation networks.
 Feel free not to use ready-made solutions, and choose which mediated ad networks you want to integrate by checking the boxes in `Mediation/Advanced` section of settings window.
