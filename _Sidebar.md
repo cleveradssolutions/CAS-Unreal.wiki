@@ -10,6 +10,7 @@
   - [Meta AudienceNetwork](Additional-Meta-AudienceNetwork-steps)
 - [Enabling test ads](Enabling-test-ads)
 - [Verify Integration](Verify-Integration)
+- [FAQ](FAQ)
 - [App-ads.txt](https://github.com/cleveradssolutions/App-ads.txt#cleveradssolutions-app-adstxt)
 
 ## Implementation
