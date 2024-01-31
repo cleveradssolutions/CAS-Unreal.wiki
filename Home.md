@@ -1,6 +1,6 @@
 :zap: Prerequisites:
 - Unreal Engine 4.27.2+
-- Android Minimum API Level: 21
+- Minimum Android API 21 or higher
 - Xcode 14.3 or higher
 - Target iOS 13.0 or higher
 ***
