@@ -1,7 +1,8 @@
 :zap: Prerequisites:
 - Unreal Engine 4.27.2+
 - Android Minimum API Level: 21
-- iOS Minimum version: 13
+- Xcode 14.3 or higher
+- Target iOS 13.0 or higher
 ***
 ## Add the Plugin to Your Project
 1. Open Project root directory.
