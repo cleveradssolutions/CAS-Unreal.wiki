@@ -1,8 +1,10 @@
-> :zap: Before you start  
-> Make sure you have correctly [Project Setup](Home).
-
+> :zap: Prerequisites:
+> - Make sure you have correctly [Project Setup](Home).
+> - Minimum Android API 21 or higher
+> - Target Android API level 33 or higher
+> - Gradle 6.7.1 or higher
+> - Android Gradle plugin 4.2.0 or higher
 ***
-
 ## Disable Unreal Engine's built-in AdMob support
 The CAS plugin automatically performs all configurations for AdMob in mediation integration.  
 

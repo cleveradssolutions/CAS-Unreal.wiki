@@ -1,8 +1,7 @@
-> :zap: Before you start  
-> Make sure you have correctly [Configuring SDK](Configuring-SDK).
-
-- [Install Cocoapods](#install-cocoapods)
-- [SKAdNetwork](#skadnetwork)
+> :zap: Prerequisites:
+> - Make sure you have correctly [Configuring SDK](Configuring-SDK).
+> - Target iOS 13.0 or higher
+> - Xcode 14.3 or higher
 ***
 ## Install CocoaPods
 iOS dependencies are identified using  [CocoaPods](https://guides.cocoapods.org/using/getting-started.html).  
@@ -55,6 +54,18 @@ UnrealProjectRoot/Plugins/CAS-Unreal/Source/ThirdParty/IOS/cas_settings.json
 SKAdNetwork is a privacy safe method provided by Apple for ad networks to track installs. Up until iOS 14, most ad network campaign attribution has been based on a user's IDFA, but on iOS 14 and beyond, IDFAs will be less usable as a way to attribute which users have installed based on which ads they have interacted with.
 
 The CAS Unreal Plugin **automatically updates** your app’s `Info.plist` with network-specific identifiers.
+
+## Exclude Frameworks
+Sometimes when multiple different plugins are used in a project, they may utilize the same frameworks. Each plugin will package its own version of frameworks, which can lead to issues during code linking. You will need to decide which frameworks should remain in the package and which ones need to be excluded.  
+To exclude frameworks required for the CAS Plugin, utilize the `Config/DefaultEngine.ini` file in your project. Add the following lines to the file with the names of the frameworks that need to be excluded from the package.
+```ini
+[CASPluginBuildConfig]
++ExcludeFrameworks="Framework1NameWitoutExtension"
++ExcludeFrameworks="Framework2NameWitoutExtension"
+```
+
+> [!NOTE]  
+> Be cautious, although you can exclude frameworks from the package, the package will not build if the referenced code is not found.
 
 ***
 > 🔗 **Done! What’s Next?**  

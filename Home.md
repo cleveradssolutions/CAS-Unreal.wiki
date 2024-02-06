@@ -1,8 +1,5 @@
-:zap: Prerequisites:
+ :zap: Prerequisites:
 - Unreal Engine 4.27.2+
-- Minimum Android API 21 or higher
-- Xcode 14.3 or higher
-- Target iOS 13.0 or higher
 ***
 ## Add the Plugin to Your Project
 1. Open Project root directory.
@@ -32,4 +29,4 @@ PublicDependencyModuleNames.Add("CleverAdsSolutions");
 ***
 > 🔗 **Done! What’s Next?**  
 > 
-> - [Configuring native SDK](Configuring-SDK)
+> - [Configuring plugin](Configuring-SDK)

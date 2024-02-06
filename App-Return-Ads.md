@@ -5,6 +5,11 @@ The Return Ads which is displayed once the user returns to your application afte
 To minimize the intrusiveness, short time periods are ignored.  
 Return ads are disabled by default.
 
+> [!IMPORTANT]  
+> - The Ad on Return to App is a regular Interstitial Ad. 
+> - Automatic display is only possible when using autoload Interstitial Ad. 
+> - The Ad will be displayed only if the Interstitial Ad is currently loaded. After displaying the Interstitial Ad, it will be necessary to load a new advertisement.
+> - The Ad will not be shown if the interval since the last closure of the Interstitial Ad has not elapsed.
 ### Ad events
 To further customize the behavior of your ad, you can hook into a number of events in the ad's lifecycle: opening, closing, and so on. Listen for these events by registering a delegate for the appropriate event, as shown below.
 ```cpp

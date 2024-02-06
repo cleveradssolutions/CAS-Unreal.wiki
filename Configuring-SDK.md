@@ -71,7 +71,8 @@ The Advertising ID is a unique, user-resettable ID for advertising, provided by 
 ## User Tracking Usage Description (iOS Only)
 If your app calls the App Tracking Transparency API, you must provide custom text, known as a _usage-description string_, which displays as a system-permission alert request. The usage-description string tells the user why the app is requesting permission to use data for tracking the user or the device. The user has the option to grant or deny the authorization request.
 > [!TIP]  
-> Read more about [NSUserTrackingUsageDescription](https://developer.apple.com/documentation/bundleresources/information_property_list/nsusertrackingusagedescription)
+> - Allowed if used Advertising Id property only.
+> - Read more about [NSUserTrackingUsageDescription](https://developer.apple.com/documentation/bundleresources/information_property_list/nsusertrackingusagedescription)
 ## Privacy Policy URL
 Provide a link to the app's Privacy Policy so that it is presented to the user in the consent dialog.
 
