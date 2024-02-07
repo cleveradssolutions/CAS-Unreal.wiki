@@ -27,10 +27,6 @@ FString CreativeId = info.CreativeID;
 FString NetworkName = info.Network;
 FString NetworkUnitId = info.UnitID;
 ```
-
-> [!WARNING]  
-> `impression.creativeIdentifier` may return empty string.
-
 ### User ad summary 
 CAS count the number of ad impressions and the total revenue of all formats at the time of a new impression. 
 ```cpp

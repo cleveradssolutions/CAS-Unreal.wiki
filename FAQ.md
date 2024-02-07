@@ -1,9 +1,9 @@
 
-## Android Build failed
+# Android Build failed
 ### AAPT: error: unexpected element `<property>` found in `<manifest><application>`.
 Google AdMob updated its SDK to require Android Gradle plugin version 4.2.0 or higher and Gradle version 6.7.1 or higher. Update your Android Gradle plugin and Gradle versions to resolve error.
 
-## iOS Build failed
+# iOS Build failed
 ### ARM64 branch out of range (-135091044 max is +/-128MB)
 The error message "ARM64 branch out of range" indicates that a branch instruction in your code is attempting to jump to a location that is too far away, and it exceeds the allowed range.
 
