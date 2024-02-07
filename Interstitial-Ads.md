@@ -20,6 +20,7 @@ You can ask for the ad availability directly by calling the following function:
 bool AdLoaded = UCASMobileAds::IsInterstitialAdReady();
 ```
 <img width="179" alt="image" src="https://github.com/cleveradssolutions/CAS-Unreal/assets/22005013/03908e23-0cf3-4a8c-b0e5-414a3847cecb">
+
 > [!IMPORTANT]  
 > We don’t recommend waiting for `IsInterstitialAdReady` to change each frame. This method call the native SDK and can affect the performance of your game.  
 > Subscribe to the `OnInterstitialAdLoaded` event instead.
@@ -91,6 +92,7 @@ Sounds in Interstitial and Rewarded ads mute state. Disabled by default.
 UCASMobileAds::SetAdsMuted(Mute);
 ```
 <img width="134" alt="image" src="https://github.com/cleveradssolutions/CAS-Unreal/assets/22005013/04b168b5-76f3-41cb-a3de-8f11de858d77">
+
 ## Some best practices
 - **Consider whether interstitial ads are the right type of ad for your app.**  
 Interstitial ads work best in apps with natural transition points. The conclusion of a task within an app, such as sharing an image or completing a game level, creates such a point. Because the user is expecting a break in the action, it's easy to present an interstitial ad without disrupting their experience. Make sure you consider at which points in your app's workflow you'll display interstitial ads and how the user is likely to respond.  

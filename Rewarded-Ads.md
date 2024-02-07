@@ -68,6 +68,7 @@ Before displaying a rewarded ad to users, you must present the user with an expl
 UCASMobileAds::ShowRewardedAd();
 ```
 <img width="196" alt="image" src="https://github.com/cleveradssolutions/CAS-Unreal/assets/22005013/f556d773-3a05-4d93-ae67-eb535efabc01">
+
 When you show a rewarded ad, you will subscribe to `OnRewardedAdEarnedReward` event to handle reward.
 ## Muted Ads Sounds
 Sounds in Rewarded and Rewarded ads mute state. Disabled by default.  

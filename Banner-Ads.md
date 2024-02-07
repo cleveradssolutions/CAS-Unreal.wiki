@@ -35,6 +35,7 @@ You can ask for the ad availability directly by calling the following function:
 bool BannerLoaded = UCASMobileAds::IsBannerAdReady();
 ```
 <img width="159" alt="image" src="https://github.com/cleveradssolutions/CAS-Unreal/assets/22005013/ea9bdc40-9c69-4a6f-9581-7b4034bd3791">
+
 > [!IMPORTANT]  
 > We don’t recommend waiting for `IsBannerAdReady` to change each frame. This property call the native SDK and can affect the performance of your game. Subscribe to the `OnBannerAdLoaded` event instead.
 

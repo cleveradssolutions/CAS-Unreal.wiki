@@ -18,6 +18,7 @@ The quickest way to enable testing is to use test ad mode. The test ad mode are 
 3. Use any no empty Manager ID. For example `demo` or your CAS Manager ID.
 
 <img width="650" alt="image" src="https://github.com/cleveradssolutions/CAS-Unreal/assets/22005013/6fdbc99f-1717-4a6f-b5aa-3c54b6b78ae1">
+
 ## Enable test devices
 If you want to do more rigorous testing with production-looking ads, you can now configure your device as a test device and use your own manager id. Test devices can either be added programmatically.
 

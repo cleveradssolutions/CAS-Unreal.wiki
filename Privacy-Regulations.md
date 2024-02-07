@@ -26,6 +26,7 @@ If you know that the user does not fall within an age-restricted category, you m
 UCASMobileAds::SetUserAudienceForAds(ECASAudience::NotChildren);
 ```
 <img width="296" alt="image" src="https://github.com/cleveradssolutions/CAS-Unreal/assets/22005013/1835b8c4-e3d0-408b-9181-1e1211cdf00d">
+
 ### Undefined Audience
 The user's age has not been determined.
 ```cpp
