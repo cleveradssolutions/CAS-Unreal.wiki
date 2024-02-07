@@ -23,6 +23,6 @@
   - [MREC Ad](MREC-Ads)
   - [Interstitial Ad](Interstitial-Ads)
   - [Rewarded Ad](Rewarded-Ads)
-  - [App Return Ad](App-Return-Ad)
+  - [App Return Ad](App-Return-Ads)
 - [Impression Level Data](Impression-Level-Data)
 - [Global settings](Global-settings)
