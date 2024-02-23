@@ -1,6 +1,7 @@
- :zap: Prerequisites:
-- Unreal Engine 4.27.2+
-***
+
+| Prerequisites |         |
+| ------------- | ------- |
+| Unreal Engine | 4.27.2+ |
 ## Add the Plugin to Your Project
 1. Open Project root directory.
 2. Create `Plugins` folder at the same level as the standard `Source` folder.

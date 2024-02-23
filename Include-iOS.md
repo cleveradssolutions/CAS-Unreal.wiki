@@ -1,8 +1,10 @@
-> :zap: Prerequisites:
-> - Make sure you have correctly [Configuring SDK](Configuring-SDK).
-> - Target iOS 13.0 or higher
-> - Xcode 14.3 or higher
-***
+
+| Prerequisites             |       |
+| ------------------------- | ----- |
+| Android Minimum API Level | 21+   |
+| Android Target API        | 33+   |
+| Target iOS                | 13.0+ |
+| Xcode                     | 14.3+ |
 ## Install CocoaPods
 iOS dependencies are identified using  [CocoaPods](https://guides.cocoapods.org/using/getting-started.html).  
 Make sure that CocoaPods is installed called terminal command:
