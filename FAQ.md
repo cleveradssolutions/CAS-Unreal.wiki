@@ -20,3 +20,17 @@ ld: symbol(s) not found for architecture arm64
 clang: error: linker command failed with exit code 1
 ```
 This error occurs because your Xcode version lacks the necessary Swift components. Please check the Xcode version requirements and update it accordingly.
+### Duplicate symbols for architecture arm64
+```
+duplicate symbol '_OBJC_IVAR_$_FBLPromise._pendingObjects' in:
+.../UnzippedFrameworks/PromisesObjC/PromisesObjC.framework/PromisesObjC(FBLPromise.o)
+.../CAS-Unreal-main/Source/ThirdParty/IOS/Frameworks/FBLPromises/FBLPromises.framework/FBLPromises(FBLPromise.o)
+...
+ld: 12 duplicate symbols for architecture arm64
+clang: error: linker command failed with exit code 1 (use -v to see invocation)
+```
+You need to exclude iOS frameworks from the CAS Plugin that have already been added by other plugins in your project. To do this, modify the `Config/DefaultEngine.ini` file of the project by adding the `[CASPluginBuildConfig]` section. For example, excluding the `FBLPromises.framework`, which has been added to the Firebase plugin project, is represented as follows:
+```ini
+[CASPluginBuildConfig]
++ExcludeFrameworks="FBLPromises"
+```
