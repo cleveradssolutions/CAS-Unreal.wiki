@@ -46,6 +46,28 @@ buildscript {
 }
 ```
 
+## Unreal Engine 4 compatibility for API 34
+The AppCache API is no longer supported, so its use must be removed from the engine java script.  
+
+Navigate to the directory for your version of the Unreal Engine and follow the file path.
+```
+Engine/Build/Android/Java/src/com/epicgames/ue4/WebViewControl.java
+```
+Remove (comment) the following lines of code:
+```java
+viewer.getSettings().setAppCacheMaxSize(1024*1024*8); viewer.getSettings().setAppCachePath("/data/data/com.your.package.appname/cache"‌​); 
+viewer.getSettings().setAppCacheEnabled(true);
+```
+
+## Unreal Engine 4 compatibility for API 32
+Applications which has an activity, activity alias, service or broadcast receiver with intent filter, must explicitly declare the `android:exported` attribute.  
+
+Navigate to the `Editor > Project Settings > Platform > Android > Advanced APK Packaging` section and add `Extra Tags for UE4 GameActivity <activity> node`:
+```
+android:exported="true"
+```
+
+
 ***
 > 🔗 **Done! What’s Next?**  
 >
