@@ -55,7 +55,8 @@ Engine/Build/Android/Java/src/com/epicgames/ue4/WebViewControl.java
 ```
 Remove (comment) the following lines of code:
 ```java
-viewer.getSettings().setAppCacheMaxSize(1024*1024*8); viewer.getSettings().setAppCachePath("/data/data/com.your.package.appname/cache"‌​); 
+viewer.getSettings().setAppCacheMaxSize(1024*1024*8);
+viewer.getSettings().setAppCachePath("/data/data/com.your.package.appname/cache"‌​);
 viewer.getSettings().setAppCacheEnabled(true);
 ```
 
