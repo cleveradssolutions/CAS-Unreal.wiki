@@ -1,10 +1,8 @@
 
 | Prerequisites             |       |
 | ------------------------- | ----- |
-| Android Minimum API Level | 21+   |
-| Android Target API        | 33+   |
 | Target iOS                | 13.0+ |
-| Xcode                     | 14.3+ |
+| Xcode                     | 15.1+ |
 ## Install CocoaPods
 iOS dependencies are identified using  [CocoaPods](https://guides.cocoapods.org/using/getting-started.html).  
 Make sure that CocoaPods is installed called terminal command:
@@ -68,6 +66,26 @@ To exclude frameworks required for the CAS Plugin, utilize the `Config/DefaultEn
 
 > [!NOTE]  
 > Be cautious, although you can exclude frameworks from the package, the package will not build if the referenced code is not found.
+
+## Unreal Engine 4 compatibility for XCode (Apple clang) 15
+The Clang 15 update introduced some compilation flags. You need to disable these new flags to ensure that Unreal Engine 4 code remains compatible and compiles without errors.
+
+Open the files of your project `Source/ProjectName.Target.cs` and `Source/ProjectNameEditor.Target.cs` and add the following lines to the constructor of the class.
+```csharp
+if (Target.Platform == UnrealTargetPlatform.Mac || Target.Platform == UnrealTargetPlatform.IOS)
+{
+	bOverrideBuildEnvironment = true;
+	// Xcode 15
+	AdditionalCompilerArguments += " -Wno-deprecated-builtins";
+	AdditionalCompilerArguments += " -Wno-error=single-bit-bitfield-constant-conversion";
+
+	// Xcode 14
+	AdditionalCompilerArguments += " -Wno-error=bitwise-instead-of-logical";
+	AdditionalCompilerArguments += " -Wno-error=deprecated-declarations";
+	AdditionalCompilerArguments += " -Wno-error=unqualified-std-cast-call";
+	AdditionalCompilerArguments += " -Wno-error=unused-but-set-variable";
+}
+```
 
 ***
 > 🔗 **Done! What’s Next?**  
