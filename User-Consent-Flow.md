@@ -76,7 +76,7 @@ To display the consent dialog at any time separately from the initialization of 
 ```cpp
 UCASMobileAds::ShowAdConsentFlow();
 ```
-<img width="218" alt="image" src="https://github.com/cleveradssolutions/CAS-Unreal/assets/22005013/db63b7b1-cbfd-489a-b3d9-1cbf71553bcc">
+<img width="204" alt="image" src="https://github.com/cleveradssolutions/CAS-iOS/assets/22005013/0cc46afc-8f2f-4e05-9cf4-a54bce2ee701">
 
 If you need to perform any actions after the user has made a choice the dialog, subscribe to   `OnConsentFlowDismissed` event.  
 
