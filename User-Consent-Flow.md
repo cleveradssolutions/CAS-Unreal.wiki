@@ -1,6 +1,12 @@
 > :zap: Before you start  
 > Make sure you have correctly [Privacy Regulations](Privacy-Regulations). 
 
+- [Overview flow](#overview-flow)
+- [Automatic consent flow](#automatic-consent-flow)
+- [Manual consent flow](#manual-consent-flow)
+- [Privacy options button](#privacy-options-button)
+- [Debug geography](#debug-geography)
+***
 In order for CAS and our ad providers to deliver ads that are more relevant to your users, as a mobile app publisher, you need to collect explicit user consent.
 
 > [!NOTE]  
@@ -8,16 +14,8 @@ In order for CAS and our ad providers to deliver ads that are more relevant to y
 
 > [!WARNING]  
 > If you integrate your own CMP flow, make sure the flow completes before you initialize the CAS SDK.
-### 1. Asking Apple's user permission to track them or access their device’s advertising identifier
-With iOS 14.5 and later, you need to receive the user’s permission through the AppTrackingTransparency framework in order to track them or access their device’s advertising identifier. 
 
-> [!WARNING]  
->  If an iOS App does not present this request, the IDFA will automatically be zeroed out, which may lead to a significant loss in ad revenue.
-
-> [!NOTE]  
-> Read more about Asking Permission to Track and AppTrackingTransparency Framework on [Apple developer page](https://developer.apple.com/app-store/user-privacy-and-data-use/)
-
-### 2. Opt-in consent for the collection and use of personal data in the regions covered by GDPR, CCPA, LGPD, PIPEDA.
+### 1. Opt-in consent for the collection and use of personal data in the regions covered by GDPR, CCPA, LGPD, PIPEDA.
 Any businesses established are required to comply with GDPR in Europe, CCPA in California, LGPD in Brazil, PIPEDA in Canada or risk facing heavy fines.
 
 > [!NOTE]  
@@ -32,8 +30,28 @@ Any businesses established are required to comply with GDPR in Europe, CCPA in C
 To provide users of your app with a consent dialog, review the possible solutions and select one for your app.
  - Standalone CAS [Automatic Consent Flow](#automatic-consent-flow). This means you don't need to add anything else.
  - [Custom Consent Logic](#custom-consent-logic) if you are using your own or a third-party party consent mechanism. 
+
+### 2. Asking Apple's user permission to track them or access their device’s advertising identifier
+With iOS 14.5 and later, you need to receive the user’s permission through the `AppTrackingTransparency` framework in order to track them or access their device’s advertising identifier. Read more about Asking Permission to Track and AppTrackingTransparency Framework on [Apple developer page](https://developer.apple.com/app-store/user-privacy-and-data-use/)
+
+> [!WARNING]  
+>  If an iOS App does not present this request, the IDFA will automatically be zeroed out, which may lead to a significant loss in ad revenue.
+
+## Overview flow
+<img height="400" alt="image" src="https://github.com/cleveradssolutions/CAS-Unity/assets/22005013/0f9b1c62-b329-44a2-b94d-b1d4960f8891">
+
+#### Users will not see the Consent dialog if at least one of following is true
+- Users located in regions that are not covered by information protection
+- Users who are subject to COPPA restrictions.
+#### Users will not see the ATT request if at least one of the following is true
+- Users using iOS versions below 14.5
+- Users who have indicated that they do not allow apps to ask to track them, by setting *Settings > Privacy, Allow Apps to Request to Track*
+- Users with child accounts, or who are under age 18, who are signed in via their Apple ID
+- Users who have already answered so far
+- The app does not have a usage tracking description in **Info.plist** under `NSUserTrackingUsageDescription` key
+
 ## Automatic consent flow
-The automatic ask for consent from the user introduced in CAS 3.0. To get consent for collecting personal data of your users, we suggest you use a built-in Consent Flow, comes with a pre-made consent form that you can easily present to your users. That means you no longer need to create your own consent window.  
+To get consent for collecting personal data of your users, we suggest you use a built-in Consent Flow, comes with a pre-made consent form that you can easily present to your users. That means you no longer need to create your own consent window.  
 
 The user will see the consent flow when your app initialize ads. When the user completes the flow, the SDK fire `OnConsentFlowDismissed` event.
 ```cpp
@@ -50,35 +68,68 @@ UCASMobileAds::OnAdsInitialized.AddLambda([=](const FCASInitialConfig& Config){
 ```
 <img width="271" alt="image" src="https://github.com/cleveradssolutions/CAS-Unreal/assets/22005013/f21f80c2-7300-4211-8b4f-fea429bf8171">
 
+CAS consent flow is enabled by default. You can disable the consent flow in `Edit > Project Settings > Plugins > CAS.AI Config - [Platform]` menu.
+
 > [!IMPORTANT]  
 >  You must wait until the user finishes the consent flow before you initialize third-party SDKs (such as MMPs or analytics SDKs). For this reason, initialize such SDKs from within your initialization-completion callback. If you were to initialize these third-party SDKs before the user completes the consent flow, these third-party SDKs would not be able to access relevant identifiers and you would suffer a material impact on measurement, reporting, and ad revenue.
 
-### Overview flow
-<img height="400" alt="image" src="https://github.com/cleveradssolutions/CAS-Unity/assets/22005013/0f9b1c62-b329-44a2-b94d-b1d4960f8891">
-
-#### Users will not see the ATT request if at least one of the following is true
-- Users using iOS versions below 14.5
-- Users who have indicated that they do not allow apps to ask to track them, by setting *Settings > Privacy, Allow Apps to Request to Track*
-- Users with child accounts, or who are under age 18, who are signed in via their Apple ID
-- Users who have already answered so far
-- The app does not have a usage tracking description in **Info.plist** under `NSUserTrackingUsageDescription` key
-
-#### Users will not see the Consent dialog if at least one of following is true
-- Users located in regions that are not covered by information protection
-- Users who are subject to COPPA restrictions.
-- Users who have seen the Google User Messaging Platform form.
-- Users for whom consent is defined in the `UCASMobileAds::SetUserConsentForAds`
-
-### Disable auto ask consent flow
-CAS consent flow is enabled by default. You can disable the consent flow in `Edit > Project Settings > Plugins > CAS.AI Config - [Platform]` menu.
 ## Manual consent flow
-To display the consent dialog at any time separately from the initialization of advertising using the following method.
+Call `ShowAdConsentFlowIfRequired()`. If the consent is required, the SDK loads a form and immediately presents it . 
+The `OnConsentFlowResult` is called after the form is dismissed. If consent is not required, the `OnConsentFlowResult` is called immediately. The `FCASConsentFlowStatus` with which the form is dismissed will be passed to the event argument.
 ```cpp
-UCASMobileAds::ShowAdConsentFlow();
+void UHandlerClass::ShowConsentFlow() {
+    UCASMobileAds::OnConsentFlowResult.AddUObject(this, &UHandlerClass::HandleResult);
+    UCASMobileAds::ShowAdConsentFlowIfRequired();
+}
+
+void UHandlerClass::HandleResult(FCASConsentFlowStatus Status) {
+    if(Status == FCASConsentFlowStatus::Obtained) {
+        // User consent obtained.
+    }
+}
 ```
 <img width="204" alt="image" src="https://github.com/cleveradssolutions/CAS-iOS/assets/22005013/0cc46afc-8f2f-4e05-9cf4-a54bce2ee701">
 
-If you need to perform any actions after the user has made a choice the dialog, subscribe to   `OnConsentFlowDismissed` event.  
+- **OnCompleted**  
+The delegate will be invoked when the Consent Flow is dismissed with one of the statuses: `Obtained`, `NotRequired`, `Unavailable`.
+- **OnFailed**  
+The delegate event will be invoked when the Consent Flow is failed with error.
+
+| ECASConsentFlowStatus | Description                                                        |
+| --------------------- | ------------------------------------------------------------------ |
+| Undefined             | Not used                                                           |
+| Obtained              | User consent obtained. Personalized vs non-personalized undefined. |
+| NotRequired           | User consent not required.                                         |
+| Unavailable           | User consent unavailable.                                          |
+| InternalError         | There was an internal error.                                       |
+| NetworkError          | There was an error loading data from the network                   |
+| NotForegroundApp      | There was the app not foreground error.                            |
+| FlowStillPresenting   | There was an error with another form is still being displayed      |
+
+> [!WARNING]  
+> The cache consent status on your app or a previously saved consent string, could lead to a [TCF 3.3](https://support.google.com/admanager/answer/9999955) error if consent is expired.
+
+## Privacy options button
+Some consent forms require the user to modify their consent at any time. Adhere to the following steps to implement a privacy options button if required.
+1. Implement a UI element, such as a button in your app's settings page, that can trigger a privacy options form.
+2. When a user interacts with your UI element, call `ShowAdConsentFlow()` to show the form so the user can update their privacy options at any time.
+```cpp
+void UConsentHandlerClass::ShowPrivacyOptionsForm() {
+    UCASMobileAds::OnConsentFlowResult.AddUObject(this, &UHandlerClass::HandleResult);
+    UCASMobileAds::ShowAdConsentFlow();
+}
+```
+<img width="202" alt="image" src="https://github.com/cleveradssolutions/CAS-Unity/assets/22005013/174fa73f-b279-46ab-8276-ff6acf3ac5ed">
+
+## Debug geography
+The SDK provides a way to test your app's behavior as though the device was located in the EEA or UK using the `Edit > Project Settings > Plugins > CAS.AI Config - [Platform]` menu and `User Debug Geography` property.
+
+<img width="401" alt="image" src="https://github.com/cleveradssolutions/CAS-Unity/assets/22005013/dfdaaa59-3695-4c29-b47b-709ff1e2d3a4">
+
+> [!NOTE]  
+> Note that debug geography only work if in CAS Settings window:
+> - Active test device defined.
+> - Active Test Ads Mode
 
 ## Meta Audience Network Data Processing Options for Users in California
 The CAS does not support your handling of CCPA opt-out values for Meta Audience Network, you must work directly with the network to  purposes of your obligations for CCPA compliance.  

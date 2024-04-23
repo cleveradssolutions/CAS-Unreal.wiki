@@ -65,19 +65,23 @@ Select to automatic ask for consent from the user on ads initialization. To get 
 
 > [!TIP]  
 > Read more about [User Consent Flow](User-Consent-Flow).
+
 ## Use Advertising Id
 The Advertising ID is a unique, user-resettable ID for advertising, provided by Google Play services ([AD_ID](https://support.google.com/googleplay/android-developer/answer/6048248?hl=en)) or by Apple ([IDFA](https://developer.apple.com/documentation/adsupport/asidentifiermanager/advertisingidentifier)). Crucial for mobile attribution, i.e. tracking the user journey, its purpose is to measure user interactions with ad campaigns and track events like installs and in-app activity.
 - [x] Use Advertising Id
+
 ## User Tracking Usage Description (iOS Only)
 If your app calls the App Tracking Transparency API, you must provide custom text, known as a _usage-description string_, which displays as a system-permission alert request. The usage-description string tells the user why the app is requesting permission to use data for tracking the user or the device. The user has the option to grant or deny the authorization request.
 > [!TIP]  
 > - Allowed if used Advertising Id property only.
 > - Read more about [NSUserTrackingUsageDescription](https://developer.apple.com/documentation/bundleresources/information_property_list/nsusertrackingusagedescription)
+
 ## Privacy Policy URL
 Provide a link to the app's Privacy Policy so that it is presented to the user in the consent dialog.
 
 > [!NOTE]  
 > If you don't define a link to your application's policy, the user will follow the link to [Clever Ads Solutions policy](https://cleveradssolutions.com/privacy-policy).
+
 ## Include Ads Solution
 Clever Ads Solutions provide ready-made solutions for you to choose from.
 - [ ] An **Optimal Ads Solutions** contains a number of stable partner networks that are recommended for use in most applications.  
@@ -108,6 +112,7 @@ In the following table, you can see all the ad networks supported by Clever Ads 
 
 > [!WARNING]  
 > Some ad networks require you to do Additional integration steps: [Meta AudienceNetwork](Additional-Meta-AudienceNetwork-steps)
+
 ## Advanced Integration
 Advanced integration makes it possible to choose any variations of mediation networks.
 Feel free not to use ready-made solutions, and choose which mediated ad networks you want to integrate by checking the boxes in `Mediation/Advanced` section of settings window.
