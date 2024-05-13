@@ -12,7 +12,7 @@ UCASMobileAds::LoadInterstitialAd();
 <img width="235" alt="image" src="https://github.com/cleveradssolutions/CAS-Unreal/assets/22005013/68f7072d-72c8-4d3f-9677-254813d5f8dc">
 
 > [!NOTE]  
-> The `Event Once` checkbox will fire the Loaded/Failed event only once. Otherwise, events can be triggered many times while the game world exists if `Autoload Ads` used.
+> The `Event Once` checkbox will fire the Loaded/Failed event only once. if `Autoload Ads` used, events can be triggered many times while the game world exists.
 
 ## Ad Availability
 You can ask for the ad availability directly by calling the following function:

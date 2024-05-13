@@ -1,8 +1,12 @@
 
-| Prerequisites             |       |
-| ------------------------- | ----- |
-| Target iOS                | 13.0+ |
-| Xcode                     | 15.1+ |
+| Prerequisites |       |
+| ------------- | ----- |
+| Target iOS    | 13.0+ |
+| Xcode         | 15.1+ |
+
+> [!NOTE]  
+> When changing the included adapter set, you will also need to delete the `Project/Binaries/IOS` folder to reset the cache of previous application builds
+
 ## Install CocoaPods
 iOS dependencies are identified using  [CocoaPods](https://guides.cocoapods.org/using/getting-started.html).  
 Make sure that CocoaPods is installed called terminal command:
@@ -27,29 +31,6 @@ You should disable Bitcode by navigating to `Edit > Project Settings > Platforms
 > [!NOTE]  
 > Starting from version 5.2, Unreal Engine no longer utilizes Bitcode in iOS builds.  
 
-## Modern XCode build issue
-The Modern XCode build does not copy additional resources correctly.  
-
-You can check whether the Modern Xcode build is active for of your project in 5.3+ by navigating to `Edit > Project Settings > Platforms > Xcode Projects` and examining the property:
- - [ ] Modernized Xcode
-
-> [!NOTE]  
-> If you are not using the Modern Xcode build, feel free to skip this step; the file will be successfully copied automatically.
-
-Please follow the steps below for the correct copying of resources into the application:
-1. Open XCode project for iOS platform
-2. Select App Target settings
-3. Open Build Phases tab
-4. Expand Copy Bundle Resources section
-5. Press `+` button
-6. Insert the path to the `cas_settings.json` file if it exists in the folder. 
-```
-UnrealProjectRoot/Plugins/CAS-Unreal/Source/ThirdParty/IOS/cas_settings.json
-```
-<img width="650" alt="image" src="https://github.com/cleveradssolutions/CAS-Unreal/assets/22005013/23efd1a1-8cdd-49cf-a7c2-0e47fab2721d">
-
-> [!NOTE]  
-> The resource file name may have any prefix depending on the application identifier; you should not rename the file.
 ## SKAdNetwork
 SKAdNetwork is a privacy safe method provided by Apple for ad networks to track installs. Up until iOS 14, most ad network campaign attribution has been based on a user's IDFA, but on iOS 14 and beyond, IDFAs will be less usable as a way to attribute which users have installed based on which ads they have interacted with.
 

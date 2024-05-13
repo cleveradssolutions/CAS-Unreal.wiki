@@ -8,7 +8,7 @@ UCASMobileAds::LoadMRecAd();
 <img width="236" alt="image" src="https://github.com/cleveradssolutions/CAS-Unreal/assets/22005013/de179cc0-099f-4bb9-8c77-f0bf66b010c5">
 
 > [!NOTE]  
-> The `Event Once` checkbox will fire the Loaded/Failed event only once. Otherwise, events can be triggered many times while the game world exists if `Autoload Ads` used.
+> The `Event Once` checkbox will fire the Loaded/Failed event only once. if `Autoload Ads` used, events can be triggered many times while the game world exists.
 
 ## Ad Availability
 You can ask for the ad availability directly by calling the following function:
@@ -65,6 +65,7 @@ Change the MRec position on screen using the following method:
 UCASMobileAds::SetMRecAdPosition(ECASPosition::TopCenter);
 ```
 <img width="257" alt="image" src="https://github.com/cleveradssolutions/CAS-Unreal/assets/22005013/9bfa9e57-8240-4940-b256-94af9d9bcce4">
+
 ## Ad Refresh rate
 An ad unit’s automatic refresh rate (in seconds) determines how often a new ad request is generated for that ad unit.  
 We recommended using refresh rate 30 seconds. However, you can choose any value you want. Or set 0 to disable automatic refresh ads.
