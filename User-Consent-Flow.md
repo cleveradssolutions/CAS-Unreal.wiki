@@ -121,6 +121,10 @@ void UConsentHandlerClass::ShowPrivacyOptionsForm() {
 ```
 <img width="202" alt="image" src="https://github.com/cleveradssolutions/CAS-Unity/assets/22005013/174fa73f-b279-46ab-8276-ff6acf3ac5ed">
 
+
+> [!NOTE]  
+> Please note that Blueprints currently lacks the capability to disable the button if consent is not required from the user. We are working on adding this feature in the future.
+
 ## Debug geography
 The SDK provides a way to test your app's behavior as though the device was located in the EEA or UK using the `Edit > Project Settings > Plugins > CAS.AI Config - [Platform]` menu and `User Debug Geography` property.
 
