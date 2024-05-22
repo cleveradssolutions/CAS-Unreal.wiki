@@ -43,7 +43,7 @@ The CAS SDK have features to automatically collect ad revenue to Google Analytic
 #### Google Analytics
 If you haven't already, make sure to complete the following tasks:
 1. Set up your project and app as described in [Get Started with Analytics](https://firebase.google.com/docs/analytics/get-started).
-2. Make sure that you've [linked your Firebase project to a Google Analytics account.](https://support.google.com/firebase/answer/9289399#linkga)
+2. Make sure that you've linked your Firebase project to a Google Analytics account.
 3. Ensure that you've included in your app the CAS SDK 3.5.0+.
 
 To measure ad revenue, CAS SDK log [`ad_impression` events](https://firebase.google.com/docs/reference/android/com/google/firebase/analytics/FirebaseAnalytics.Event#public-static-final-string-ad_impression) whenever your user sees an advertisement in your app. These events contain details such as the ad platform, source, currency, and value. Optionally, the alternative event name can be `CAS_Impression`.  
