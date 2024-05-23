@@ -5,7 +5,12 @@
 ## Add the Plugin to Your Project
 1. Open Project root directory.
 2. Create `Plugins` folder at the same level as the standard `Source` folder.
-3. Download latest [Source code(zip)](https://github.com/cleveradssolutions/CAS-Unity/releases/latest) and unpack archive to the `Plugins` directory.
+3. Download latest [Source code(zip)](https://github.com/cleveradssolutions/CAS-Unity/releases/latest) and unpack archive to the `Plugins` directory.  
+  You can also simply clone the git plugin repository into the Plugins directory.
+
+
+> [!NOTE]  
+> To receive release updates [![Subscribe](https://img.shields.io/github/watchers/cleveradssolutions/CAS-Unreal?label=Subscribe&style=social)](https://github.com/cleveradssolutions/CAS-Unreal/subscription)   
 
 Check your project structure after adding the `uplugin`:
 ```md
@@ -17,8 +22,6 @@ UnrealProjectRoot
 ├── Source
 ```
 
-> [!NOTE]  
-> You can also simply clone the git plugin repository into the Plugins directory.
 ## Import the Plugin into Unreal
 To use the CAS Unreal Plugin from C++ scripts, you need add `CleverAdsSolutions` module as a dependency to the `PublicDependencyModuleNames` array inside of your app’s `<PROJECTNAME>.Build.cs` file:
 ```csharp
