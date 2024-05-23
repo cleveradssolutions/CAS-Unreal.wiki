@@ -25,7 +25,7 @@ Any businesses established are required to comply with GDPR in Europe, CCPA in C
 > - GDPR - [General Data Protection Regulation](https://gdpr-info.eu)
 > - CCPA - [The California Consumer Privacy Act](https://theccpa.org)
 > - LGPD - [General Personal Data Protection Act](https://lgpd-brazil.info)
-> - PIPEDA - [The _Personal Information Protection and Electronic Documents Act](https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/)
+> - PIPEDA - [The Personal Information Protection and Electronic Documents Act](https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/)
 
 To provide users of your app with a consent dialog, review the possible solutions and select one for your app.
  - Standalone CAS [Automatic Consent Flow](#automatic-consent-flow). This means you don't need to add anything else.
@@ -112,7 +112,18 @@ The delegate event will be invoked when the Consent Flow is failed with error.
 ## Privacy options button
 Some consent forms require the user to modify their consent at any time. Adhere to the following steps to implement a privacy options button if required.
 1. Implement a UI element, such as a button in your app's settings page, that can trigger a privacy options form.
-2. When a user interacts with your UI element, call `ShowAdConsentFlow()` to show the form so the user can update their privacy options at any time.
+2. Once `ShowAdConsentFlowIfRequired()` completes, check `IsUserAdConsentRequired` to determine whether to display the UI element that can present the privacy options form.
+3. When a user interacts with your UI element, call `ShowAdConsentFlow()` to show the form so the user can update their privacy options at any time.
+
+```cpp
+void UConsentHandlerClass::InitPrivacyOptionsButton() {
+    if (UCASMobileAds::IsUserAdConsentRequired()) {
+        // Add button to UI
+    }
+}
+```
+<img width="179" alt="image" src="https://github.com/cleveradssolutions/CAS-Unreal/assets/22005013/1a4d6652-5dd2-47f9-bf87-91b5c5bb1499">
+
 ```cpp
 void UConsentHandlerClass::ShowPrivacyOptionsForm() {
     UCASMobileAds::OnConsentFlowResult.AddUObject(this, &UHandlerClass::HandleResult);
@@ -120,10 +131,6 @@ void UConsentHandlerClass::ShowPrivacyOptionsForm() {
 }
 ```
 <img width="202" alt="image" src="https://github.com/cleveradssolutions/CAS-Unity/assets/22005013/174fa73f-b279-46ab-8276-ff6acf3ac5ed">
-
-
-> [!NOTE]  
-> Please note that Blueprints currently lacks the capability to disable the button if consent is not required from the user. We are working on adding this feature in the future.
 
 ## Debug geography
 The SDK provides a way to test your app's behavior as though the device was located in the EEA or UK using the `Edit > Project Settings > Plugins > CAS.AI Config - [Platform]` menu and `User Debug Geography` property.
@@ -140,7 +147,7 @@ The CAS does not support your handling of CCPA opt-out values for Meta Audience 
 
 To learn how to implement Meta Audience Network’s “Limited Data Use” flag, read the [Additional Meta AudienceNetwork steps](Additional-Meta-AudienceNetwork-steps).
 
-## Custom Consent Logic
+# Custom Consent Logic
 The following instructions apply if you are using your own or a third-party party consent mechanism. 
 
 > [!IMPORTANT]  
