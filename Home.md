@@ -5,7 +5,7 @@
 ## Add the Plugin to Your Project
 1. Open Project root directory.
 2. Create `Plugins` folder at the same level as the standard `Source` folder.
-3. Download latest [Source code(zip)](https://github.com/cleveradssolutions/CAS-Unity/releases/latest) and unpack archive to the `Plugins` directory.  
+3. Download latest [Source code(zip)](https://github.com/cleveradssolutions/CAS-Unreal/releases/latest) and unpack archive to the `Plugins` directory.  
   You can also simply clone the git plugin repository into the Plugins directory.
 
 
