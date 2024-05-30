@@ -25,3 +25,4 @@
   - [App Return Ad](App-Return-Ads)
 - [Impression Level Data](Impression-Level-Data)
 - [Global settings](Global-settings)
+- [Reporting API](https://github.com/cleveradssolutions/CAS-API-Documentation)🔗
