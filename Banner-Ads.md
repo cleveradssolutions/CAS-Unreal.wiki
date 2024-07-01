@@ -11,12 +11,12 @@ Banner ads are rectangular image or text ads that occupy a spot on screen. They 
 ### Adaptive banners 
 Adaptive banners are the next generation of responsive ads, maximizing performance by optimizing ad size for each device.  
 To pick the best ad size, adaptive banners use fixed aspect ratios instead of fixed heights. This results in banner ads that occupy a more consistent portion of the screen across devices and provide opportunities for improved performance.
-- The height of adaptive banners cannot be less than 50 dp and more than 250 dp.  
-- The width of adaptive banners cannot be less than 300 dp.  
-- The adaptive banners use fixed aspect ratios instead of fixed heights.
 
-> [!NOTE]  
-> After changing the screen orientation, the width of the banner changes automatically to the current screen width. This will destroy the current ad content and load a new one.
+When implementing adaptive banners in your app, keep the following points in mind:
+- The adaptive banner sizes are designed to work best when using the full available width. In most cases, this will be the full width of the screen of the device in use. Be sure to take into account applicable safe areas.
+- After changing the screen orientation, the banner width automatically changes to the current screen width. This will destroy the current ad content and initiate the load of new one.
+- The height is never larger than the lesser of 15% of the device's height or 90 density independent pixels and never smaller than 50 density independent pixels.
+- The width cannot be less than 300 density independent pixels.  
 
 ## Load an Ad
 Call manual load ad before each show if `Autoload Banner Ads` not checked.  
