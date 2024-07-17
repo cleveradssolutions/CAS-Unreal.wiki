@@ -1,7 +1,7 @@
 
 | Prerequisites |       |
 | ------------- | ----- |
-| Target iOS    | 13.0+ |
+| Target iOS    | 13.0  |
 | Xcode         | 15.3+ |
 
 > [!NOTE]  

@@ -1,10 +1,11 @@
 
 | Prerequisites         |        |
 | --------------------- | ------ |
-| Android Minimum API   | 21+    |
-| Android Compile SDK   | 34+    |
+| Minimum SDK version   | 21     |
+| Compile SDK version   | 34     |
 | Gradle                | 6.7.1+ |
 | Android Gradle plugin | 4.2.2+ |
+
 ## Disable Unreal Engine's built-in AdMob support
 The CAS plugin automatically performs all configurations for AdMob in mediation integration.  
 
