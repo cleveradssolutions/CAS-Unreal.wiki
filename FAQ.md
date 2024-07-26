@@ -3,6 +3,23 @@
 ### AAPT: error: unexpected element `<property>` found in `<manifest><application>`.
 Google AdMob updated its SDK to require Android Gradle plugin version 4.2.0 or higher and Gradle version 6.7.1 or higher. Update your Android Gradle plugin and Gradle versions to resolve error.
 
+### AAPT2 Unexpected error during link, attempting to stop daemon
+```
+* What went wrong:
+Execution failed for task ':launcher:processReleaseResources'.
+> A failure occurred while executing com.android.build.gradle.internal.res.LinkApplicationAndroidResourcesTask$TaskAction
+   > AAPT2 aapt2-4.2.2-7147631-osx Daemon #0: Unexpected error during link, attempting to stop daemon.
+     This should not happen under normal circumstances, please file an issue if it does.
+```
+Usually, the AAPT2 error occurs when a project is built with Target Android SDK 34 and the SDK Build Tools version is below 34.0.0, because one of the dependencies libraries uses new AAPT2 features that are not available in Build Tools versions below 34.  
+
+We are aware that the DTExchange library is causing this issue.
+
+To resolve this problem, you need to override the AAPT2 path in `gradle.properties` from the Build Tools 34.0.0.
+```
+android.aapt2FromMavenOverride=/full/path/to/AndroidSDK/build-tools/34.0.0/aapt2
+```
+
 # iOS Build failed
 ### ARM64 branch out of range (-135091044 max is +/-128MB)
 The error message "ARM64 branch out of range" indicates that a branch instruction in your code is attempting to jump to a location that is too far away, and it exceeds the allowed range.
