@@ -16,9 +16,20 @@ Usually, the AAPT2 error occurs when a project is built with Target Android SDK 
 We are aware that the DTExchange library is causing this issue.
 
 To resolve this problem, you need to override the AAPT2 path in `gradle.properties` from the Build Tools 34.0.0.
+1. Download AAPT2. 
+Download Build-Tools 34.0.0 via Android SDK Manager or obtain just the [AAPT2 component from Google Maven](https://developer.android.com/tools/aapt2#download_aapt2).
+2. Move the downloaded directory from the Android SDK so that UE does not use Build-Tools version 34 for compilation. 
+3. Override Gradle path to AAPT2
+Add the following line in any Android UPL file:
+```xml
+<gradleProperties>
+	<insert>
+android.aapt2FromMavenOverride=/full/path/to/build-tools/34.0.0/aapt2
+	</insert>
+</gradleProperties>
 ```
-android.aapt2FromMavenOverride=/full/path/to/AndroidSDK/build-tools/34.0.0/aapt2
-```
+Replace `/full/path/to/build-tools` with the actual path to downloaded directory.  
+For Windows use file with extension: `appt2.exe`.
 
 # iOS Build failed
 ### ARM64 branch out of range (-135091044 max is +/-128MB)
