@@ -30,6 +30,10 @@ PublicDependencyModuleNames.Add("CleverAdsSolutions");
 
 <img width="671" alt="image" src="https://github.com/cleveradssolutions/CAS-Unreal/assets/22005013/0f7e845b-2bba-41dc-9e96-d8402a7fef72">
 
+## Project structure for Windows machine
+When building an application on a Windows machine, it is crucial to ensure that your project folder is located on the same drive as the Unreal Engine installation directory. (e.g., both on `C:` or both on `D:`)  
+Unreal Engine relies on specific paths and directories during the build process. If the project and Unreal Engine are located on different drives, it may cause path resolution problems, leading to potential build failures or incorrect behavior.
+
 ***
 > 🔗 **Done! What’s Next?**  
 > 
