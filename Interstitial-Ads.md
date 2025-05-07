@@ -1,7 +1,24 @@
-> :zap: Before you start  
-> Make sure you have correctly [Initialize Ads](Initialize-CAS). 
- 
 Interstitial ads are full-screen ads that cover the interface of their host app. They're typically displayed at natural transition points in the flow of an app, such as during the pause between levels in a game. When an app shows an interstitial ad, the user has the choice to either tap on the ad and continue to its destination or close it and return to the app.
+
+
+```mermaid
+flowchart TD
+
+A[Autoload] -->|auto| L((Load))
+L -->|success| R([OnAdLoaded])
+L -->|fail| F([OnAdLoadFailed])
+F -->|delay| A
+R --> RL[IsAdReady]
+S((Show)) --> RL
+RL -->|success| SR([OnAdDisplayed])
+RL -->|fail| SF([OnAdShowFailed])
+SR --> I([OnAdsImpression])
+SR --> C([OnAdClicked])
+I --> D([OnAdDismissed])
+D --> A
+SF --> A
+```
+
 
 ## Load an Ad
 Call manual load ad before each show if `Autoload Interstitial Ads` not checked.  
@@ -14,16 +31,18 @@ UCASMobileAds::LoadInterstitialAd();
 > [!NOTE]  
 > The `Event Once` checkbox will fire the Loaded/Failed event only once. if `Autoload Ads` used, events can be triggered many times while the game world exists.
 
-## Ad Availability
-You can ask for the ad availability directly by calling the following function:
-```cpp
-bool AdLoaded = UCASMobileAds::IsInterstitialAdReady();
-```
-<img width="179" alt="image" src="https://github.com/cleveradssolutions/CAS-Unreal/assets/22005013/03908e23-0cf3-4a8c-b0e5-414a3847cecb">
+### Autoload mode
+If enabled, the ad will automatically load new content when the current ad is dismissed or completed. Additionally, it will automatically retry loading the ad if an error occurs during the loading process.  
 
-> [!IMPORTANT]  
-> We don’t recommend waiting for `IsInterstitialAdReady` to change each frame. This method call the native SDK and can affect the performance of your game.  
-> Subscribe to the `OnInterstitialAdLoaded` event instead.
+```cpp
+UCASMobileAds::SetAutoloadInterstitialAd(true);
+```
+
+<img width="211" alt="Image" src="https://github.com/user-attachments/assets/e9a02a2f-2d1d-4948-a9f8-624a7d5b69bd" />
+
+You should call `LoadInterstitialAd()` once to create Ad Instance.
+
+By default, autoloading is defined in the `Project Settings -> Plugins -> CAS.AI Config -> Autoload Interstitial Ads`.
 
 ## Ad events
 To further customize the behavior of your ad, you can hook into a number of events in the ad's lifecycle: loading, opening, closing, and so on. Listen for these events by registering a delegate for the appropriate event, as shown below.
@@ -65,6 +84,41 @@ To display the ad, call the following method:
 UCASMobileAds::ShowInterstitialAd();
 ```
 <img width="177" alt="image" src="https://github.com/cleveradssolutions/CAS-Unreal/assets/22005013/9a297629-84bd-487f-895b-eab9e060a22d">
+
+### Autoshow mode
+Use the `AutoshowInterstitialAd` method to automatically show the loaded ad when the user returns to the app.
+
+```cpp
+UCASMobileAds::AutoshowInterstitialAd();
+```
+
+Use the `DisableAutoshowInterstitialAd` method to disable automatically show the ad.
+```cpp
+UCASMobileAds::DisableAutoshowInterstitialAd();
+```
+
+<img width="497" alt="Image" src="https://github.com/user-attachments/assets/7aa8a434-fbf5-4b07-bd0a-7b659848b23d" />
+
+## Release ad resource
+Destroys the ad content and releases any associated resources when the ad is no longer needed to clean up resources and prevent memory leaks.
+
+```cpp
+UCASMobileAds::DestroyInterstitialAd();
+```
+<img width="207" alt="Image" src="https://github.com/user-attachments/assets/90b24be9-52b5-4165-8fce-7b9db4d0457c" />
+
+Call `LoadInterstitialAd` to load new ad and restore autoload mode if used.
+
+## Ad Availability
+You can ask for the ad availability directly by calling the following function:
+```cpp
+bool AdLoaded = UCASMobileAds::IsInterstitialAdReady();
+```
+<img width="179" alt="image" src="https://github.com/cleveradssolutions/CAS-Unreal/assets/22005013/03908e23-0cf3-4a8c-b0e5-414a3847cecb">
+
+> [!IMPORTANT]  
+> We don’t recommend waiting for `IsInterstitialAdReady` to change each frame. This method call the native SDK and can affect the performance of your game.  
+> Subscribe to the `OnInterstitialAdLoaded` event instead.
 
 ## Minimum interval between impressions
 You can limit the posting of an interstitial ad to a period of time in seconds after the ad is closed, during which display attempts will fail.

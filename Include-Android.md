@@ -1,7 +1,7 @@
 
 | Prerequisites         |        |
 | --------------------- | ------ |
-| Minimum SDK version   | 21     |
+| Minimum SDK version   | 23     |
 | Compile SDK version   | 34     |
 | Gradle                | 6.7.1+ |
 | Android Gradle plugin | 4.2.2+ |

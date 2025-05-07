@@ -1,4 +1,23 @@
 Medium Rectangle (MREC) are rectangular image or text ads that occupy a spot with size in dp (300x250) on screen. They stay on screen while users are interacting with the app, and can refresh automatically after a certain period of time. If you're new to mobile advertising, they're a great place to start.  
+
+
+```mermaid
+flowchart TD
+
+A[Autoload] -->|auto| L((Load))
+RI[RefreshInterval] -->|delay| L
+L -->|success| R([OnAdLoaded])
+L -->|fail| F([OnAdFailed])
+F -->|delay| A
+R --> RL[IsAdReady]
+S((Show)) --> RL
+RL --> C([OnAdClicked])
+RL -->|success| I([OnAdsImpression])
+RL -->|fail| A
+I --> RI
+```
+
+
 ## Load an Ad
 Call manual load ad before each show if `Autoload MRec Ads` not checked.  
 In Blueprints you can use Load node just for register Loaded/Failed events.
@@ -10,15 +29,18 @@ UCASMobileAds::LoadMRecAd();
 > [!NOTE]  
 > The `Event Once` checkbox will fire the Loaded/Failed event only once. if `Autoload Ads` used, events can be triggered many times while the game world exists.
 
-## Ad Availability
-You can ask for the ad availability directly by calling the following function:
-```cpp
-bool MRecLoaded = UCASMobileAds::IsMRecAdReady();
-```
-<img width="149" alt="image" src="https://github.com/cleveradssolutions/CAS-Unreal/assets/22005013/194560bb-5201-4c8e-9e80-c0c09e1d9ba0">
+### Autoload mode
+If enabled, the ad will automatically load new content when the current ad is dismissed or completed. Additionally, it will automatically retry loading the ad if an error occurs during the loading process.  
 
-> [!IMPORTANT]  
-> We don’t recommend waiting for `IsMRecAdReady` to change each frame. This property call the native SDK and can affect the performance of your game. Subscribe to the `OnMRecAdLoaded` event instead.
+```cpp
+UCASMobileAds::SetAutoloadMRecAd(true);
+```
+
+<img width="211" alt="Image" src="https://github.com/user-attachments/assets/a12d1c73-20b8-4589-a769-b2421fd3fa7d" />
+
+You should call `LoadMRecAd()` once to create Ad Instance.
+
+By default, autoloading is defined in the `Project Settings -> Plugins -> CAS.AI Config -> Autoload MRec Ads`.
 
 ## Display the Ad
 When you are ready to show the ad on the screen, just call the following method:
@@ -77,16 +99,29 @@ UCASMobileAds::SetMRecAdRefreshInterval(RefreshIntervalInSeconds);
 <img width="210" alt="image" src="https://github.com/cleveradssolutions/CAS-Unreal/assets/22005013/fe727ae7-49b2-4f17-adfb-7dd9085a0445">
 
 > [!NOTE]  
-> Ad requests should not be made when the device screen is turned off.  
+> - Ad requests should not be made when the device screen is turned off.  
+> - The `setAutoloadMRecAd()` has no effect on refreshing the banner ad.
 
-## Free ad memory
-If you no longer need the ad with specific size then free memory using the following method:
+## Release ad resource
+Destroys the ad content and releases any associated resources when the ad is no longer needed to clean up resources and prevent memory leaks.
+
 ```cpp
 UCASMobileAds::DestroyMRecAd();
 ```
 <img width="147" alt="image" src="https://github.com/cleveradssolutions/CAS-Unreal/assets/22005013/4c1d30b2-b302-4611-aaca-5e532ab4c6c5">
 
-After calling `DestroyMRecAd()`, you can use `LoadMRecAd()` method to create a new ad view.
+Call `LoadMRecAd` to load new ad and restore autoload mode if used.
+
+## Ad Availability
+You can ask for the ad availability directly by calling the following function:
+```cpp
+bool MRecLoaded = UCASMobileAds::IsMRecAdReady();
+```
+<img width="149" alt="image" src="https://github.com/cleveradssolutions/CAS-Unreal/assets/22005013/194560bb-5201-4c8e-9e80-c0c09e1d9ba0">
+
+> [!IMPORTANT]  
+> We don’t recommend waiting for `IsMRecAdReady` to change each frame. This property call the native SDK and can affect the performance of your game. Subscribe to the `OnMRecAdLoaded` event instead.
+
 
 ***
 >  🔗 **Done! What’s Next?**  

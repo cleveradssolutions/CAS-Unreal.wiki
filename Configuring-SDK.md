@@ -42,6 +42,7 @@ Select the advertisement formats that will be loaded automatically after the ads
 - [x]  Autoload MRec Ads
 - [x]  Autoload Interstitial Ads
 - [x]  Autoload Rewarded Ads
+- [x]  Autoload App Open Ads
 
 > [!WARNING]  
 > Do not select ad formats that you do not intend to show to the user, as it will impact the performance of the application.

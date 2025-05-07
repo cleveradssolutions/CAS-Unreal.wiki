@@ -8,6 +8,7 @@
 3. Download latest [Source code(zip)](https://github.com/cleveradssolutions/CAS-Unreal/releases/latest) and unpack archive to the `Plugins` directory.  
   You can also simply clone the git plugin repository into the Plugins directory.
 
+You can also find precompiled (with binaries) CAS.AI plugin packages in the list of assets attached to the GitHub release. Please note that these packages are built only for specific versions of Unreal Engine and cannot be used with other versions.
 
 > [!NOTE]  
 > To receive release updates [![Subscribe](https://img.shields.io/github/watchers/cleveradssolutions/CAS-Unreal?label=Subscribe&style=social)](https://github.com/cleveradssolutions/CAS-Unreal/subscription)   

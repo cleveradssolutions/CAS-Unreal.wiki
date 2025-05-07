@@ -1,4 +1,23 @@
-Banner ads are rectangular image or text ads that occupy a spot on screen. They stay on screen while users are interacting with the app, and can refresh automatically after a certain period of time. If you're new to mobile advertising, they're a great place to start.  
+Banner ad units display rectangular ads that occupy a portion of an app's layout. They can refresh automatically after a set period of time. This means users view a new ad at regular intervals, even if they stay on the same screen in your app. They're also the simplest ad format to implement.
+
+
+```mermaid
+flowchart TD
+
+A[Autoload] -->|auto| L((Load))
+RI[RefreshInterval] -->|delay| L
+L -->|success| R([OnAdLoaded])
+L -->|fail| F([OnAdFailed])
+F -->|delay| A
+R --> RL[IsAdReady]
+S((Show)) --> RL
+RL --> C([OnAdClicked])
+RL -->|success| I([OnAdsImpression])
+RL -->|fail| A
+I --> RI
+```
+
+
 ## Ad size
 | Size in dp (WxH) | Description | Availability | ECASBannerSize |
 | :--: | :--: | :--: | :--: |
@@ -6,8 +25,7 @@ Banner ads are rectangular image or text ads that occupy a spot on screen. They 
 | 728x90 | IAB Leaderboard | Tablets | Leaderboard |
 | Adaptive | Adaptive banner | Phones and Tablets | Adaptive |
 | 320x50 or 728x90 | Smart Banner | Phones and Tablets | SmartBanner |
-
->❕ Typically, Smart Banners on phones have a `Banner` size. Or on tablets a `Leaderboard` size.
+Typically, Smart Banners on phones have a `Banner` size. Or on tablets a `Leaderboard` size.
 ### Adaptive banners 
 Adaptive banners are the next generation of responsive ads, maximizing performance by optimizing ad size for each device.  
 To pick the best ad size, adaptive banners use fixed aspect ratios instead of fixed heights. This results in banner ads that occupy a more consistent portion of the screen across devices and provide opportunities for improved performance.
@@ -29,15 +47,18 @@ UCASMobileAds::LoadBannerAd(ECASBannerSize::Banner);
 > [!NOTE]  
 > The `Event Once` checkbox will fire the Loaded/Failed event only once. if `Autoload Ads` used, events can be triggered many times while the game world exists.
 
-## Ad Availability
-You can ask for the ad availability directly by calling the following function:
-```cpp
-bool BannerLoaded = UCASMobileAds::IsBannerAdReady();
-```
-<img width="159" alt="image" src="https://github.com/cleveradssolutions/CAS-Unreal/assets/22005013/ea9bdc40-9c69-4a6f-9581-7b4034bd3791">
+### Autoload mode
+If enabled, the ad will automatically load new content when the current ad is dismissed or completed. Additionally, it will automatically retry loading the ad if an error occurs during the loading process.  
 
-> [!IMPORTANT]  
-> We don’t recommend waiting for `IsBannerAdReady` to change each frame. This property call the native SDK and can affect the performance of your game. Subscribe to the `OnBannerAdLoaded` event instead.
+```cpp
+UCASMobileAds::SetAutoloadBannerAd(true);
+```
+
+<img width="221" alt="Image" src="https://github.com/user-attachments/assets/aae0b826-2221-4160-bb35-8feb631f52f5" />
+
+You should call `LoadBannerAd()` once to create Ad Instance.
+
+By default, autoloading is defined in the `Project Settings -> Plugins -> CAS.AI Config -> Autoload Banner Ads`.
 
 ## Display the Ad
 When you are ready to show the ad on the screen, just call the following method:
@@ -96,16 +117,29 @@ UCASMobileAds::SetBannerAdRefreshInterval(RefreshIntervalInSeconds);
 <img width="217" alt="image" src="https://github.com/cleveradssolutions/CAS-Unreal/assets/22005013/b5f9a661-f05a-416f-a58f-7e38d3c1d8e9">
 
 > [!NOTE]  
-> Ad requests should not be made when the device screen is turned off.  
+> - Ad requests should not be made when the device screen is turned off.  
+> - The `setAutoloadBannerAd()` has no effect on refreshing the banner ad.
 
-## Free ad memory
-If you no longer need the ad with specific size then free memory using the following method:
+## Release ad resource
+Destroys the ad content and releases any associated resources when the ad is no longer needed to clean up resources and prevent memory leaks.
+
 ```cpp
 UCASMobileAds::DestroyBannerAd();
 ```
-<img width="155" alt="image" src="https://github.com/cleveradssolutions/CAS-Unreal/assets/22005013/12b6e042-6937-425d-866f-d54576b8abca">
+<img width="147" alt="image" src="https://github.com/cleveradssolutions/CAS-Unreal/assets/22005013/4c1d30b2-b302-4611-aaca-5e532ab4c6c5">
 
-After calling `DestroyBannerAd()`, you can use `LoadBannerAd()` method to create a new ad view.
+Call `LoadBannerAd` to load new ad and restore autoload mode if used.
+
+## Ad Availability
+You can ask for the ad availability directly by calling the following function:
+```cpp
+bool BannerLoaded = UCASMobileAds::IsBannerAdReady();
+```
+<img width="159" alt="image" src="https://github.com/cleveradssolutions/CAS-Unreal/assets/22005013/ea9bdc40-9c69-4a6f-9581-7b4034bd3791">
+
+> [!IMPORTANT]  
+> We don’t recommend waiting for `IsBannerAdReady` to change each frame. This property call the native SDK and can affect the performance of your game. Subscribe to the `OnBannerAdLoaded` event instead.
+
 
 ***
 >  🔗 **Done! What’s Next?**  
