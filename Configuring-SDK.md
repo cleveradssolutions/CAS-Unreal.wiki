@@ -1,24 +1,5 @@
 [Apple Kids Category]: https://github.com/cleveradssolutions/CAS-iOS/wiki/Apple-Kids-Category
 
-[CAS Base]: https://cleveradssolutions.com
-[Google Ads]: https://admob.google.com/home
-[Unity Ads]: https://unity.com/solutions/unity-ads
-[IronSource]: https://www.ironsrc.com
-[Kidoz]: https://kidoz.net
-[SuperAwesome]: https://www.superawesome.com
-[LiftoffMonetize]: https://vungle.com
-[AppLovin]: https://www.applovin.com
-[InMobi]: https://www.inmobi.com
-[AudienceNetwork]: https://www.facebook.com/business/marketing/audience-network
-[MyTarget]: https://target.my.com
-[Mintegral]: https://www.mintegral.com
-[Pangle]: https://www.pangleglobal.com
-[Yandex Ads]: https://yandex.com/dev/mobile-ads
-[Chartboost]: https://www.chartboost.com
-[DTEchange]: https://www.digitalturbine.com
-[Bigo]: https://www.adsbigo.com
-[BidMachine]: https://bidmachine.io
-
 > :zap: Before you start  
 > Make sure you have correctly [setup project](Home).  
 
@@ -36,6 +17,7 @@ In most cases, a CAS App Id is the same as the Android App's package name, and t
 - You can find an app's store ID in the URL of your app’s Apple App Store listing. For example, the URL of an app page is `apps.apple.com/us/app/id123456789`. The app's store ID is `123456789`.
 -  If you haven't created an CAS account and registered an app yet, now's a great time to do so at [CAS.ai](https://cas.ai). 
 - In a real app, it is important that you use your actual CAS App ID.  
+
 ## Autoload ad formats
 Select the advertisement formats that will be loaded automatically after the ads initialization. The chosen ad formats will also be automatically loaded after being displayed or encountering a loading error. In this case, you may choose not to use the ad loading functions and instead simply call the ad display functions when needed. The ad will be displayed if it is ready; otherwise, a failure event will be triggered.
 - [x]  Autoload Banner Ads
