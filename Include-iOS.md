@@ -2,7 +2,7 @@
 | Prerequisites |       |
 | ------------- | ----- |
 | Target iOS    | 13.0  |
-| Xcode         | 15.3+ |
+| Xcode         | 16.2+ |
 
 > [!NOTE]  
 > When changing the included adapter set, you will also need to delete the `Project/Binaries/IOS` folder to reset the cache of previous application builds
