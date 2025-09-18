@@ -16,10 +16,7 @@ UCASMobileAds::SetMetaDataProcessingOptions(ECASUserCCPAStatus::OptInSale);
 
 > [!NOTE]  
 > Flag will be applied before CAS Initialization only.
-## iOS Advertising Tracking Enabled for Audience Network
-Implement the [setAdvertiserTrackingEnabled](https://developers.facebook.com/docs/audience-network/setting-up/platform-setup/ios/advertising-tracking-enabled) flag, irrespective of the use of mediation, to inform Meta whether to use the data to deliver personalized ads.  
 
-The CAS plugin will automatically pass the value from `Use Advertising Id` property in the CAS.AI Config window to native Audience Network `setAdvertiserTrackingEnabled` flag.
 
 ***
 > 🔗 **Done! What’s Next?**  
