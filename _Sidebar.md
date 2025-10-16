@@ -1,6 +1,6 @@
 > [!TIP]  
 > We've moved!  
-> Visit the updated [CAS.AI Development docs](https://docs.page/cleveradssolutions/docs/Unreal).
+> Visit the updated [CAS.AI docs](https://docs.page/cleveradssolutions/docs/Unreal).
 
 - [Integration](Home)
 - [Configuring Plugin](Configuring-SDK)
